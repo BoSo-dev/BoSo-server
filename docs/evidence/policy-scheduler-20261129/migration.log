@@ -1,0 +1,44 @@
+uv : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+위치 줄:2 문자:151
++ ... TABASE_URL; uv run alembic upgrade head *> docs/evidence/policy-sched ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261030_0001, Create server-only authentication tables.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0001 -> 20261127_0002, Create server-only user transport pro
+files.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0002 -> 20261127_0003, Create reviewed, versioned policy dat
+a with server-only access.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0003 -> 20261127_0100, Create owner-scoped, version-backed t
+odos.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0100 -> 20261127_0110, Create private policy conversations a
+nd idempotent turns.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0110 -> 20261127_0120, Create private, deduplicated in-app n
+otifications.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0120 -> 20261129_0130, Preserve private unreviewed policy so
+urce snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 20261129_0130 -> 20261129_0140, Track source comparisons without chan
+ging published or held policy data.
+INFO  [alembic.runtime.migration] Running upgrade 20261129_0140 -> 20261129_0150, Store private AI attempt history and
+explicit review approvals.
+INFO  [alembic.runtime.migration] Running upgrade 20261129_0150 -> 20261129_0160, Extend private notifications without
+changing the legacy notification API.
+INFO  [alembic.runtime.migration] Running upgrade 20261129_0160 -> 20261129_0170, Private policy automation history and
+ daily schedule idempotency keys.
+uv : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+위치 줄:2 문자:237
++ ... ration.log; uv run alembic check >> docs/evidence/policy-scheduler-20 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.

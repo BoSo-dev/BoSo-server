@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-29T06:22:49.888297+00:00",
+  "snapshot_phase": "implementation_validation_before_git_publication",
+  "base_develop": "78d7cf6",
+  "branch": "feat/policy-collection-scheduler",
+  "full_check_exit_code": 0,
+  "pytest_passed": 671,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_warnings": 6,
+  "scheduler_tests_passed": 27,
+  "compose_config_exit_code": 0,
+  "docker_build_exit_code": 0,
+  "docker_disabled_worker_exit_code": 0,
+  "evidence_real_secret_matches": 0,
+  "real_gov24_candidates": 56,
+  "real_gov24_requests": 115,
+  "real_gemini_called": false,
+  "production_database_changed": false,
+  "committed": false,
+  "pushed": false,
+  "pull_request_created": false
+}

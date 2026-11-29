@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\USER\orca\BoSo-server-scheduler\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\orca\BoSo-server-scheduler
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 27 items
+
+tests/test_policy_scheduler.py::test_new_unchanged_changed_private_and_no_duplicate_analysis PASSED [  3%]
+tests/test_policy_scheduler.py::test_manual_and_scheduled_overlap_rejected PASSED [  7%]
+tests/test_policy_scheduler.py::test_kst_schedule_midnight_six_am_restart_and_disabled PASSED [ 11%]
+tests/test_policy_scheduler.py::test_http_transient_retries_bounded_and_sanitized[429] PASSED [ 14%]
+tests/test_policy_scheduler.py::test_http_transient_retries_bounded_and_sanitized[503] PASSED [ 18%]
+tests/test_policy_scheduler.py::test_http_transient_retries_bounded_and_sanitized[timeout] PASSED [ 22%]
+tests/test_policy_scheduler.py::test_http_transient_retries_bounded_and_sanitized[connection] PASSED [ 25%]
+tests/test_policy_scheduler.py::test_permanent_api_errors_not_retried[401] PASSED [ 29%]
+tests/test_policy_scheduler.py::test_permanent_api_errors_not_retried[403] PASSED [ 33%]
+tests/test_policy_scheduler.py::test_permanent_api_errors_not_retried[invalid_json] PASSED [ 37%]
+tests/test_policy_scheduler.py::test_retry_success_then_real_collection_detection PASSED [ 40%]
+tests/test_policy_scheduler.py::test_api_failure_still_reconciles_and_logs_no_secrets PASSED [ 44%]
+tests/test_policy_scheduler.py::test_crash_after_detection_recovered_and_old_run_marked PASSED [ 48%]
+tests/test_policy_scheduler.py::test_failed_ai_not_automatically_reissued PASSED [ 51%]
+tests/test_policy_scheduler.py::test_ai_transient_retry_contract_and_limit[True] PASSED [ 55%]
+tests/test_policy_scheduler.py::test_ai_transient_retry_contract_and_limit[False] PASSED [ 59%]
+tests/test_policy_scheduler.py::test_reconcile_rollback_does_not_block_private_collection PASSED [ 62%]
+tests/test_policy_scheduler.py::test_lock_session_loss_stops_work PASSED [ 66%]
+tests/test_policy_scheduler.py::test_reconcile_future_effective_expired_completed_and_read_preserved PASSED [ 70%]
+tests/test_policy_scheduler.py::test_analysis_requires_manual_review_to_publish PASSED [ 74%]
+tests/test_policy_scheduler.py::test_migration_rls_privileges_and_roundtrip PASSED [ 77%]
+tests/test_policy_scheduler.py::test_invalid_configuration_rejected[values0] PASSED [ 81%]
+tests/test_policy_scheduler.py::test_invalid_configuration_rejected[values1] PASSED [ 85%]
+tests/test_policy_scheduler.py::test_invalid_configuration_rejected[values2] PASSED [ 88%]
+tests/test_policy_scheduler.py::test_invalid_configuration_rejected[values3] PASSED [ 92%]
+tests/test_policy_scheduler.py::test_disabled_cli_does_not_open_database PASSED [ 96%]
+tests/test_policy_scheduler.py::test_cli_manual_history_and_failure_exit_code PASSED [100%]
+
+- generated xml file: C:\Users\USER\orca\BoSo-server-scheduler\docs\evidence\policy-scheduler-20261129\scheduler.junit.xml -
+============================= 27 passed in 13.44s =============================

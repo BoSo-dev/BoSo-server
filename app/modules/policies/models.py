@@ -64,6 +64,34 @@ class PolicyCandidate(Base):
     )
 
 
+class PolicyCollectionState(Base):
+    """Private comparison cursor; publication and legacy snapshots remain immutable."""
+
+    __tablename__ = "policy_collection_states"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    source_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    external_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    policy_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("policies.id", ondelete="RESTRICT")
+    )
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    content_hash: Mapped[str | None] = mapped_column(String(64))
+    payload: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    last_collected_on: Mapped[date | None] = mapped_column(Date)
+    candidate_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("policy_candidates.id", ondelete="RESTRICT")
+    )
+
+    __table_args__ = (
+        UniqueConstraint("source_url", "external_id", name="uq_policy_collection_identity"),
+        CheckConstraint("revision >= 0", name="ck_policy_collection_revision"),
+        CheckConstraint(
+            "content_hash IS NULL OR length(content_hash) = 64", name="ck_policy_collection_hash"
+        ),
+    )
+
+
 class PolicyVersion(Base):
     __tablename__ = "policy_versions"
 

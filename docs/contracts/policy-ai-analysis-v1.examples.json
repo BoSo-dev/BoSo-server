@@ -1,0 +1,1221 @@
+{
+  "example_only": true,
+  "description": "검증용 가상 정책이며 실제 지원 조건·금액·신청 안내가 아니다. Gemini를 호출하지 않고 작성한 계약 예시다.",
+  "examples": [
+    {
+      "name": "new_policy",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "new",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000001",
+            "before_hash": null,
+            "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "before_raw_hash": null,
+            "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000001",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "before_raw_hash": null,
+          "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5"
+        },
+        "status": "success",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "서울 거주 만 19세 이상입니다. 월 10,000원을 지원합니다. 공식 누리집에서 온라인 신청합니다.",
+            "change_summary": null,
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "s_target",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원대상",
+              "quote": "서울 거주 만 19세 이상입니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 10,000원을 지원합니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_method",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "공식 누리집에서 온라인 신청합니다.",
+              "targets": [
+                "/summary"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "success",
+          "data": {
+            "target_description": "서울 거주 만 19세 이상입니다.",
+            "eligibility": {
+              "age_min": 19,
+              "age_max": null,
+              "region_codes": [
+                "seoul"
+              ],
+              "transport_cards": [],
+              "transport_modes": [],
+              "additional_requirements": [],
+              "requires_confirmation": false
+            },
+            "benefits": "월 10,000원을 지원합니다.",
+            "effective_period": {
+              "start_date": "2026-12-01",
+              "end_date": "2026-12-31",
+              "text": "2026-12-01부터 2026-12-31까지 적용합니다."
+            },
+            "application_period": {
+              "start_date": "2026-11-29",
+              "end_date": "2026-12-10",
+              "text": "2026-11-29부터 2026-12-10까지 신청합니다."
+            },
+            "application_method": "공식 누리집에서 온라인 신청합니다.",
+            "changes": [],
+            "actions": [
+              {
+                "kind": "application",
+                "action_key": "apply-transport-support",
+                "title": "공식 누리집에서 신청",
+                "description": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "due_date": "2026-12-10",
+                "url": "https://www.gov.kr",
+                "evidence_ids": [
+                  "x_apply",
+                  "x_url"
+                ],
+                "needs_review": false,
+                "review_reasons": []
+              },
+              {
+                "kind": "confirmation",
+                "action_key": "check-residence-condition",
+                "title": "공식 누리집에서 거주지 조건 확인",
+                "description": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "due_date": null,
+                "url": "https://www.gov.kr",
+                "evidence_ids": [
+                  "x_check",
+                  "x_url"
+                ],
+                "needs_review": false,
+                "review_reasons": []
+              }
+            ],
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "x_target",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원대상",
+              "quote": "서울 거주 만 19세 이상입니다.",
+              "targets": [
+                "/target_description",
+                "/eligibility/age_min",
+                "/eligibility/region_codes/0"
+              ]
+            },
+            {
+              "evidence_id": "x_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 10,000원을 지원합니다.",
+              "targets": [
+                "/benefits"
+              ]
+            },
+            {
+              "evidence_id": "x_effective",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/사업기간",
+              "quote": "2026-12-01부터 2026-12-31까지 적용합니다.",
+              "targets": [
+                "/effective_period/start_date",
+                "/effective_period/end_date",
+                "/effective_period/text"
+              ]
+            },
+            {
+              "evidence_id": "x_application",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-10까지 신청합니다.",
+              "targets": [
+                "/application_period/start_date",
+                "/application_period/end_date",
+                "/application_period/text"
+              ]
+            },
+            {
+              "evidence_id": "x_method",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "공식 누리집에서 온라인 신청합니다.",
+              "targets": [
+                "/application_method"
+              ]
+            },
+            {
+              "evidence_id": "x_apply",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청행동",
+              "quote": "2026-12-10까지 공식 누리집에서 신청하세요.",
+              "targets": [
+                "/actions/0/title",
+                "/actions/0/description",
+                "/actions/0/due_date"
+              ]
+            },
+            {
+              "evidence_id": "x_check",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/확인행동",
+              "quote": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+              "targets": [
+                "/actions/1/title",
+                "/actions/1/description"
+              ]
+            },
+            {
+              "evidence_id": "x_url",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/온라인신청사이트URL",
+              "quote": "https://www.gov.kr",
+              "targets": [
+                "/actions/0/url",
+                "/actions/1/url"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "changed_policy",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 0,
+          "changed": 1,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "policy_key": "gov24-example_001",
+            "status": "changed",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 2,
+            "candidate_id": "11111111-1111-4111-8111-000000000002",
+            "before_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "after_hash": "7e337d3821f35cf43144f466b20f58056e8c13e746bf93960d08ea031bf8c925",
+            "before_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "after_raw_hash": "7e337d3821f35cf43144f466b20f58056e8c13e746bf93960d08ea031bf8c925",
+            "metadata_only": false,
+            "before": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 20,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-15까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-15까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "detail"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000002",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "after_hash": "7e337d3821f35cf43144f466b20f58056e8c13e746bf93960d08ea031bf8c925",
+          "before_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "after_raw_hash": "7e337d3821f35cf43144f466b20f58056e8c13e746bf93960d08ea031bf8c925"
+        },
+        "status": "success",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "서울 거주 만 19세 이상입니다. 월 20,000원을 지원합니다. 공식 누리집에서 온라인 신청합니다.",
+            "change_summary": "지원 금액과 신청 마감일이 변경되었습니다.",
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "s_target",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원대상",
+              "quote": "서울 거주 만 19세 이상입니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 20,000원을 지원합니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_method",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "공식 누리집에서 온라인 신청합니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_old_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "before",
+              "field_path": "/detail/지원내용",
+              "quote": "월 10,000원을 지원합니다.",
+              "targets": [
+                "/change_summary"
+              ]
+            },
+            {
+              "evidence_id": "s_new_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 20,000원을 지원합니다.",
+              "targets": [
+                "/change_summary"
+              ]
+            },
+            {
+              "evidence_id": "s_old_period",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "before",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-10까지 신청합니다.",
+              "targets": [
+                "/change_summary"
+              ]
+            },
+            {
+              "evidence_id": "s_new_period",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-15까지 신청합니다.",
+              "targets": [
+                "/change_summary"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "success",
+          "data": {
+            "target_description": "서울 거주 만 19세 이상입니다.",
+            "eligibility": {
+              "age_min": 19,
+              "age_max": null,
+              "region_codes": [
+                "seoul"
+              ],
+              "transport_cards": [],
+              "transport_modes": [],
+              "additional_requirements": [],
+              "requires_confirmation": false
+            },
+            "benefits": "월 20,000원을 지원합니다.",
+            "effective_period": {
+              "start_date": "2026-12-01",
+              "end_date": "2026-12-31",
+              "text": "2026-12-01부터 2026-12-31까지 적용합니다."
+            },
+            "application_period": {
+              "start_date": "2026-11-29",
+              "end_date": "2026-12-15",
+              "text": "2026-11-29부터 2026-12-15까지 신청합니다."
+            },
+            "application_method": "공식 누리집에서 온라인 신청합니다.",
+            "changes": [
+              {
+                "field": "benefits",
+                "change_type": "modified",
+                "before": "월 10,000원을 지원합니다.",
+                "after": "월 20,000원을 지원합니다.",
+                "description": "월 지원 금액 변경"
+              },
+              {
+                "field": "application_period",
+                "change_type": "modified",
+                "before": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "after": "2026-11-29부터 2026-12-15까지 신청합니다.",
+                "description": "신청 마감일 변경"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "application",
+                "action_key": "apply-transport-support",
+                "title": "공식 누리집에서 신청",
+                "description": "2026-12-15까지 공식 누리집에서 신청하세요.",
+                "due_date": "2026-12-15",
+                "url": "https://www.gov.kr",
+                "evidence_ids": [
+                  "x_apply",
+                  "x_url"
+                ],
+                "needs_review": false,
+                "review_reasons": []
+              },
+              {
+                "kind": "confirmation",
+                "action_key": "check-residence-condition",
+                "title": "공식 누리집에서 거주지 조건 확인",
+                "description": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "due_date": null,
+                "url": "https://www.gov.kr",
+                "evidence_ids": [
+                  "x_check",
+                  "x_url"
+                ],
+                "needs_review": false,
+                "review_reasons": []
+              }
+            ],
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "x_target",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원대상",
+              "quote": "서울 거주 만 19세 이상입니다.",
+              "targets": [
+                "/target_description",
+                "/eligibility/age_min",
+                "/eligibility/region_codes/0"
+              ]
+            },
+            {
+              "evidence_id": "x_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 20,000원을 지원합니다.",
+              "targets": [
+                "/benefits"
+              ]
+            },
+            {
+              "evidence_id": "x_effective",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/사업기간",
+              "quote": "2026-12-01부터 2026-12-31까지 적용합니다.",
+              "targets": [
+                "/effective_period/start_date",
+                "/effective_period/end_date",
+                "/effective_period/text"
+              ]
+            },
+            {
+              "evidence_id": "x_application",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-15까지 신청합니다.",
+              "targets": [
+                "/application_period/start_date",
+                "/application_period/end_date",
+                "/application_period/text"
+              ]
+            },
+            {
+              "evidence_id": "x_method",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "공식 누리집에서 온라인 신청합니다.",
+              "targets": [
+                "/application_method"
+              ]
+            },
+            {
+              "evidence_id": "x_apply",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청행동",
+              "quote": "2026-12-15까지 공식 누리집에서 신청하세요.",
+              "targets": [
+                "/actions/0/title",
+                "/actions/0/description",
+                "/actions/0/due_date"
+              ]
+            },
+            {
+              "evidence_id": "x_check",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/확인행동",
+              "quote": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+              "targets": [
+                "/actions/1/title",
+                "/actions/1/description"
+              ]
+            },
+            {
+              "evidence_id": "x_url",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/온라인신청사이트URL",
+              "quote": "https://www.gov.kr",
+              "targets": [
+                "/actions/0/url",
+                "/actions/1/url"
+              ]
+            },
+            {
+              "evidence_id": "x_before_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "before",
+              "field_path": "/detail/지원내용",
+              "quote": "월 10,000원을 지원합니다.",
+              "targets": [
+                "/changes/0/before",
+                "/changes/0/description"
+              ]
+            },
+            {
+              "evidence_id": "x_after_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 20,000원을 지원합니다.",
+              "targets": [
+                "/changes/0/after",
+                "/changes/0/description"
+              ]
+            },
+            {
+              "evidence_id": "x_before_application",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "before",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-10까지 신청합니다.",
+              "targets": [
+                "/changes/1/before",
+                "/changes/1/description"
+              ]
+            },
+            {
+              "evidence_id": "x_after_application",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청기한",
+              "quote": "2026-11-29부터 2026-12-15까지 신청합니다.",
+              "targets": [
+                "/changes/1/after",
+                "/changes/1/description"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "insufficient_information",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "new",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000003",
+            "before_hash": null,
+            "after_hash": "3ff1d03617b94f89ddce7a2478b13ce512222a4d00f67ea9836a9b2e12697461",
+            "before_raw_hash": null,
+            "after_raw_hash": "3ff1d03617b94f89ddce7a2478b13ce512222a4d00f67ea9836a9b2e12697461",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 정보 부족 안내"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 정보 부족 안내",
+                "지원내용": "세부 지원 조건과 금액은 추후 안내합니다."
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000003",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "3ff1d03617b94f89ddce7a2478b13ce512222a4d00f67ea9836a9b2e12697461",
+          "before_raw_hash": null,
+          "after_raw_hash": "3ff1d03617b94f89ddce7a2478b13ce512222a4d00f67ea9836a9b2e12697461"
+        },
+        "status": "success",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "세부 지원 조건과 금액은 추후 안내 예정입니다.",
+            "change_summary": null,
+            "additional_checks": [
+              "지원 대상·금액·기간·신청 방법 확인 필요"
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "s_missing",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "세부 지원 조건과 금액은 추후 안내합니다.",
+              "targets": [
+                "/summary"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "success",
+          "data": {
+            "target_description": null,
+            "eligibility": {
+              "age_min": null,
+              "age_max": null,
+              "region_codes": [],
+              "transport_cards": [],
+              "transport_modes": [],
+              "additional_requirements": [],
+              "requires_confirmation": true
+            },
+            "benefits": null,
+            "effective_period": {
+              "start_date": null,
+              "end_date": null,
+              "text": null
+            },
+            "application_period": {
+              "start_date": null,
+              "end_date": null,
+              "text": null
+            },
+            "application_method": null,
+            "changes": [],
+            "actions": [],
+            "additional_checks": [
+              "지원 대상·금액·적용 기간·신청 기간·방법의 공식 근거가 필요합니다.",
+              "원문에 확인 행동 지시도 없어 행동을 생성하지 않았습니다."
+            ]
+          },
+          "evidence": [],
+          "error": null
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "partial_failure",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "new",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000001",
+            "before_hash": null,
+            "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "before_raw_hash": null,
+            "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000001",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "before_raw_hash": null,
+          "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5"
+        },
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "success",
+          "data": {
+            "summary": "서울 거주 만 19세 이상입니다. 월 10,000원을 지원합니다. 공식 누리집에서 온라인 신청합니다.",
+            "change_summary": null,
+            "additional_checks": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "s_target",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원대상",
+              "quote": "서울 거주 만 19세 이상입니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_benefit",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/지원내용",
+              "quote": "월 10,000원을 지원합니다.",
+              "targets": [
+                "/summary"
+              ]
+            },
+            {
+              "evidence_id": "s_method",
+              "source_key": "gov24",
+              "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+              "side": "after",
+              "field_path": "/detail/신청방법",
+              "quote": "공식 누리집에서 온라인 신청합니다.",
+              "targets": [
+                "/summary"
+              ]
+            }
+          ],
+          "error": null
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_PROVIDER_TIMEOUT",
+            "message": "모델 호출 제한 시간을 초과했습니다.",
+            "retryable": true
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "total_failure",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "new",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000001",
+            "before_hash": null,
+            "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "before_raw_hash": null,
+            "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000001",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "before_raw_hash": null,
+          "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_PROVIDER_UNAVAILABLE",
+            "message": "모델에 연결하지 못했습니다.",
+            "retryable": true
+          }
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_PROVIDER_UNAVAILABLE",
+            "message": "모델에 연결하지 못했습니다.",
+            "retryable": true
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "invalid_input",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "unchanged",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000001",
+            "before_hash": null,
+            "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "before_raw_hash": null,
+            "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000001",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "before_raw_hash": null,
+          "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "not_run",
+          "data": null,
+          "evidence": [],
+          "error": null
+        },
+        "extraction": {
+          "status": "not_run",
+          "data": null,
+          "evidence": [],
+          "error": null
+        },
+        "error": {
+          "code": "AI_INVALID_INPUT",
+          "message": "분석 입력 계약을 확인하세요.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "name": "evidence_failure",
+      "input": {
+        "contract_version": 1,
+        "normalization_version": 1,
+        "source_system": "gov24",
+        "source_url": "https://www.data.go.kr/data/15113968/openapi.do",
+        "review_required": true,
+        "mode": "detect",
+        "counts": {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "items": [
+          {
+            "external_id": "EXAMPLE_001",
+            "policy_id": null,
+            "policy_key": null,
+            "status": "new",
+            "comparison_kind": "source_comparison",
+            "collected_on": "2026-11-29",
+            "revision": 1,
+            "candidate_id": "11111111-1111-4111-8111-000000000001",
+            "before_hash": null,
+            "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "before_raw_hash": null,
+            "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+            "metadata_only": false,
+            "before": null,
+            "after": {
+              "listing": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원"
+              },
+              "detail": {
+                "서비스ID": "EXAMPLE_001",
+                "서비스명": "검증용 가상 교통비 지원",
+                "지원대상": "서울 거주 만 19세 이상입니다.",
+                "지원내용": "월 10,000원을 지원합니다.",
+                "사업기간": "2026-12-01부터 2026-12-31까지 적용합니다.",
+                "신청기한": "2026-11-29부터 2026-12-10까지 신청합니다.",
+                "신청방법": "공식 누리집에서 온라인 신청합니다.",
+                "신청행동": "2026-12-10까지 공식 누리집에서 신청하세요.",
+                "확인행동": "신청 전에 공식 누리집에서 거주지 조건을 확인하세요.",
+                "온라인신청사이트URL": "https://www.gov.kr"
+              },
+              "support_conditions": []
+            },
+            "changed_fields": [
+              "listing",
+              "detail",
+              "support_conditions"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "contract_version": 1,
+        "candidate_id": "11111111-1111-4111-8111-000000000001",
+        "normalization_version": 1,
+        "input_hashes": {
+          "before_hash": null,
+          "after_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5",
+          "before_raw_hash": null,
+          "after_raw_hash": "010e1a3e310c7c92cad38bb6476aa119eb82d017029141297f3800ce75b63fd5"
+        },
+        "status": "failed",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "collected-policy-v1",
+        "needs_review": true,
+        "summary": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "extraction": {
+          "status": "failed",
+          "data": null,
+          "evidence": [],
+          "error": {
+            "code": "AI_EVIDENCE_INVALID",
+            "message": "분석 결과의 근거를 확인할 수 없습니다.",
+            "retryable": false
+          }
+        },
+        "error": null
+      }
+    }
+  ]
+}

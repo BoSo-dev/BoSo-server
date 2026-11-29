@@ -84,6 +84,8 @@ def collect(client, keywords, max_pages=20, max_policies=30):
         service_id = row.get("서비스ID")
         if not isinstance(service_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", service_id):
             raise CollectionError("PUBLIC_DATA_SERVICE_ID_INVALID")
+        if service_id in selected and selected[service_id] != row:
+            raise CollectionError("PUBLIC_DATA_DUPLICATE_ID_CONFLICT")
         selected[service_id] = row
     if len(selected) > max_policies:
         raise CollectionError("PUBLIC_DATA_POLICY_LIMIT")

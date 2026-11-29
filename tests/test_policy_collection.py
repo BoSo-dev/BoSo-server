@@ -112,3 +112,27 @@ def test_cli_success(monkeypatch, tmp_path, capsys):
     assert json.loads(path.read_text(encoding="utf-8"))["review_required"] is True
     assert "private-test-key" not in path.read_text(encoding="utf-8")
     assert json.loads(capsys.readouterr().out)["database"] == "not_connected"
+
+
+def test_collector_conflicting_duplicate_and_identical_search_hits():
+    class Fake:
+        def __init__(self, conflict):
+            self.n, self.conflict = 0, conflict
+
+        def page(self, endpoint, page, params):
+            if endpoint == "serviceList":
+                self.n += 1
+                return [
+                    {
+                        "서비스ID": "123",
+                        "서비스명": "교통비",
+                        "지원내용": str(self.n) if self.conflict else "same",
+                    }
+                ], 1
+            if endpoint == "supportConditions":
+                return [], 0
+            return [{"서비스ID": "123", "서비스명": "교통비"}], 1
+
+    assert len(collect(Fake(False), ["교통비", "교통비"])["candidates"]) == 1
+    with pytest.raises(CollectionError, match="DUPLICATE_ID_CONFLICT"):
+        collect(Fake(True), ["교통비", "교통비"])

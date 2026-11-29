@@ -61,3 +61,7 @@
 3단계 백엔드 분석 이력·독립 검증·CLI 검수 승인·버전 등록을 구현했다. [실행 안내](policy-review-publication.md)에 검증 범위와 미완료 항목을 구분한다. AI PR #13의 develop 병합 커밋으로 의존성을 고정했으며 자동화·실제 외부 응답·사람의 정책 검수를 구분한다. To-Do 자동 갱신·확인 행동 공개·알림·정기 수집은 후속 단계다.
 
 4단계는 [정책 게시와 사용자 반영](policy-user-impact.md)으로 구현한다. 동일 트랜잭션의 정책별 To-Do 갱신·관련 정책 안내·복구 CLI가 범위이며 confirmation 공개·자동 수집·날짜 경계 예약 실행은 포함하지 않는다. 실행 검증과 성능 측정은 격리 PostgreSQL의 합성 자료로 수행한다.
+
+## 5단계: 주기적 정책 자동 수집·분석
+
+develop `78d7cf6`의 4단계 사용자 반영까지 통합된 서비스를 바탕으로 별도 worker/수동 CLI, 일별 KST 스케줄, PostgreSQL 중복 방지와 실행 이력, 제한적 재시도, 비공개 분석 후보 처리 및 시행·만료 reconcile을 구현했다. [실행·복구 지침](policy-scheduler.md)과 [검증 근거](evidence/policy-scheduler-20261129/README.md)를 따른다. 코드 구현·대역/격리 DB 검증과 실제 외부 연결·운영 배포 완료는 구분한다. 검토 전 커밋·push·PR, 운영 Supabase 변경·배포는 수행하지 않는다.

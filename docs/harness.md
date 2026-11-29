@@ -53,3 +53,9 @@ uv run python scripts/check.py
 - [GitHub: PR 템플릿](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)
 - [GitHub CLI: PR 생성](https://cli.github.com/manual/gh_pr_create)
 - [uv: GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
+
+## 5단계 스케줄러 설계 근거
+
+[PostgreSQL 17 advisory lock](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS)은 세션 수명의 잠금과 트랜잭션 수명의 잠금을 제공한다. BoSo는 외부 호출 중 업무 트랜잭션을 열지 않고 단계 사이의 중복도 차단하기 위해 전용 연결의 세션 잠금을 선택했다. 전용 잠금 번호, 일별 실행 키, 실패 슬롯의 수동 복구는 BoSo의 설계 선택이며 PostgreSQL의 필수 규칙은 아니다.
+
+[Python zoneinfo](https://docs.python.org/3.12/library/zoneinfo.html)로 KST 날짜와 시각을 계산하고 [threading.Event](https://docs.python.org/3.12/library/threading.html#event-objects)의 wait로 종료 가능한 polling을 구현한다. API와 별도 프로세스, 기본 비활성·06:00 수집·자정 날짜 반영·30초 간격은 현재 Compose 구조에 맞춘 팀 선택이다. [실행/검증 범위](policy-scheduler.md)를 따른다.

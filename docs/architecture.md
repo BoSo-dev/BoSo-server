@@ -74,3 +74,7 @@ tests/                       # 공통·도메인·통합 검증
 정책 모듈의 `analysis_service`는 고정 수집 후보를 외부 AI에 전달하고 DB 잠금 밖에서 분석한다. `analysis_validation`은 공유 Schema와 원본 근거를 독립 검증한다. `review_service`는 CLI의 검수 승인과 공개 정책 등록을 분리하며 기존 버전 import 서비스를 재사용한다. [구현·실행 범위](policy-review-publication.md)에 추가 두 비공개 테이블과 병합된 AI 패키지의 고정 SHA를 기록한다.
 
 실제 새 버전 게시 시 `policies.impact_service`가 같은 DB 세션으로 `todos`·`notifications` 서비스 경계를 호출한다. 사용자별 잠금, 정책 범위 동기화, 별도 정책 이벤트 API와 복구 경로는 [4단계](policy-user-impact.md)에 기록한다. 기존 To-Do·알림 API는 유지한다.
+
+## 5단계 자동 실행 연결
+
+`app/modules/policies/scheduler.py`는 API와 별도 프로세스로 실행한다. `scheduler_service.py`가 기존 collector → detection_service → analysis_service의 비공개 후보 처리를 연결하고, impact_service.reconcile로 게시 정책의 날짜 변화를 반영한다. 전용 PostgreSQL 세션 advisory lock으로 자동·수동 실행을 직렬화하고 `policy_automation_runs`에 단계별 결과를 기록한다. 환경설정·트랜잭션·복구 경계는 [스케줄러](policy-scheduler.md)를 따른다. 자동 승인·게시 경로는 없다.

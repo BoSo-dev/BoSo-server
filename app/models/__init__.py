@@ -13,6 +13,7 @@ from app.modules.policies.models import (
     PolicySource,
     PolicyVersion,
 )
+from app.modules.policies.scheduler_models import PolicyAutomationRun
 from app.modules.todos.models import UserTodo
 from app.modules.users.models import UserProfile, UserTransportCard, UserTransportMode
 
@@ -22,6 +23,7 @@ __all__ = [
     "ChatTurn",
     "Notification",
     "Policy",
+    "PolicyAutomationRun",
     "PolicyAction",
     "PolicyAnalysisRun",
     "PolicyCandidate",

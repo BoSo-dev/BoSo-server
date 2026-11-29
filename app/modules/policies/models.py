@@ -34,6 +34,36 @@ class Policy(Base):
     __table_args__ = (CheckConstraint("length(policy_key) > 0", name="ck_policies_key"),)
 
 
+class PolicyCandidate(Base):
+    """Private immutable source snapshots; never queried as published policies."""
+
+    __tablename__ = "policy_candidates"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    source_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    external_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    collected_on: Mapped[date] = mapped_column(Date, nullable=False)
+    assessed_on: Mapped[date] = mapped_column(Date, nullable=False)
+    review_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
+    review_reason: Mapped[str] = mapped_column(Text, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "source_url", "external_id", "content_hash", name="uq_policy_candidates_snapshot"
+        ),
+        CheckConstraint("review_status = 'pending'", name="ck_policy_candidates_status"),
+        CheckConstraint("length(content_hash) = 64", name="ck_policy_candidates_hash"),
+        CheckConstraint("length(review_reason) > 0", name="ck_policy_candidates_reason"),
+        CheckConstraint("assessed_on >= collected_on", name="ck_policy_candidates_dates"),
+    )
+
+
 class PolicyVersion(Base):
     __tablename__ = "policy_versions"
 

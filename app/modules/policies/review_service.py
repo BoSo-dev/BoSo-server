@@ -61,7 +61,9 @@ def check_current(db, run):
         raise PolicyImportError("POLICY_REVIEW_INPUT_CHANGED")
     policy = published_policy(db, candidate.external_id)
     if policy:
-        policy = db.scalar(select(Policy).where(Policy.id == policy.id).with_for_update())
+        policy = db.scalar(
+            select(Policy).where(Policy.id == policy.id).with_for_update(key_share=True)
+        )
     latest = latest_version(db, policy)
     if (latest.id if latest else None) != run.base_version_id:
         raise PolicyImportError("POLICY_REVIEW_BASE_CHANGED")
@@ -177,9 +179,15 @@ def publish_review(db, approval_id, batch):
         if db.scalar(select(Policy.id).where(Policy.policy_key == item.policy_key)):
             raise PolicyImportError("POLICY_REVIEW_KEY_CONFLICT")
         policy = repository.lock_policy(db, item.policy_key, False)
+    from app.modules.policies.impact_service import apply_publication, context_at
+    from app.modules.policies.service import today_kst
+
+    reference_date = today_kst()
+    before = context_at(db, policy.id, reference_date)
     counts = import_policies(db, batch)
     latest = latest_version(db, policy)
     state.policy_id = policy.id
     review.status, review.published_version_id = "published", latest.id
     db.flush()
-    return {**counts, "approval_id": str(review.id), "version_id": str(latest.id)}
+    impact = apply_publication(db, policy.id, before, reference_date=reference_date)
+    return {**counts, "approval_id": str(review.id), "version_id": str(latest.id), "impact": impact}

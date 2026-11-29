@@ -183,3 +183,5 @@ uv run python -m scripts.import_policies examples/policies.example.json
 # 정책 AI 분석·검수 승인
 
 수집 후보의 비공개 AI 분석, 명시적 검수 승인, 기존 정책 버전 등록 CLI는 [실행 안내](docs/policy-review-publication.md)를 따른다. 병합된 AI 패키지의 고정 SHA와 검수·모델 품질 검증 범위를 함께 확인한다.
+
+정책 게시와 개인별 To-Do·알림의 원자적 반영, 분리된 정책 알림 API, 명시적 복구 CLI는 [4단계 안내](docs/policy-user-impact.md)를 따른다. 주기적 수집·시행일 예약 실행은 후속 단계다.

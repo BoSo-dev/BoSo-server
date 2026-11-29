@@ -62,15 +62,19 @@ def summary(db, user_id):
     return TodoSummary(**dict(zip(TodoSummary.model_fields, values, strict=True)))
 
 
-def synchronize(db, user_id, *, reference_date=None):
+def synchronize(db, user_id, *, reference_date=None, policy_ids=None, profile=None):
     lock_todo_owner(db, user_id)
     today = reference_date or today_kst()
-    profile = get_personalization_context(db, user_id, reference_date=today)
-    existing = {(row.policy_id, row.action_key): row for row in repository.all_owned(db, user_id)}
+    profile = profile or get_personalization_context(db, user_id, reference_date=today)
+    existing = {
+        (row.policy_id, row.action_key): row
+        for row in repository.all_owned(db, user_id, policy_ids)
+    }
     current, reasons, assessments = {}, {}, []
-    for policy_id in db.scalars(
-        select(Policy.id).where(Policy.is_example.is_(False)).order_by(Policy.id)
-    ):
+    statement = select(Policy.id).where(Policy.is_example.is_(False)).order_by(Policy.id)
+    if policy_ids is not None:
+        statement = statement.where(Policy.id.in_(policy_ids))
+    for policy_id in db.scalars(statement):
         try:
             context = get_policy_context(db, policy_id, today)
         except AppError as exc:
@@ -115,6 +119,8 @@ def synchronize(db, user_id, *, reference_date=None):
                 setattr(row, name, value)
             row.updated_at = datetime.now(UTC)
             counts["updated"] += 1
+            # FK replacement must not leave the loaded relationship pointing at an old version.
+            db.expire(row, ["action"])
     for key, row in existing.items():
         if key not in current and row.status == "pending":
             row.status = "archived"
@@ -174,10 +180,9 @@ def related_todos(db, user_id, policy_ids):
     return [item(row) for row in rows]
 
 
-def pending_todos(db, user_id):
+def pending_todos(db, user_id, policy_ids=None):
     """Internal callers must authorize and lock the owner before scheduling."""
-    return db.scalars(
-        select(UserTodo)
-        .where(UserTodo.user_id == user_id, UserTodo.status == "pending")
-        .order_by(UserTodo.id)
-    ).all()
+    statement = select(UserTodo).where(UserTodo.user_id == user_id, UserTodo.status == "pending")
+    if policy_ids is not None:
+        statement = statement.where(UserTodo.policy_id.in_(policy_ids))
+    return db.scalars(statement.order_by(UserTodo.id)).all()

@@ -25,7 +25,10 @@ class Notification(Base):
     user_id: Mapped[UUID] = mapped_column(
         Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
-    todo_id: Mapped[UUID] = mapped_column(Uuid, nullable=False)
+    todo_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
+    policy_version_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("policy_versions.id", ondelete="RESTRICT"), nullable=True
+    )
     event_key: Mapped[str] = mapped_column(String(64), nullable=False)
     kind: Mapped[str] = mapped_column(String(16), nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
@@ -40,7 +43,14 @@ class Notification(Base):
             ["todo_id", "user_id"], ["user_todos.id", "user_todos.user_id"], ondelete="CASCADE"
         ),
         UniqueConstraint("user_id", "event_key", name="uq_notifications_event"),
-        CheckConstraint("kind IN ('new_todo','due_soon')", name="ck_notifications_kind"),
+        CheckConstraint(
+            "kind IN ('new_todo','due_soon','policy_changed')", name="ck_notifications_kind"
+        ),
+        CheckConstraint(
+            "(kind IN ('new_todo','due_soon') AND todo_id IS NOT NULL) OR "
+            "(kind = 'policy_changed' AND policy_version_id IS NOT NULL)",
+            name="ck_notifications_reference",
+        ),
         CheckConstraint("length(event_key)=64", name="ck_notifications_event_key"),
         Index("ix_notifications_owner_read_created", "user_id", "read_at", "created_at"),
     )

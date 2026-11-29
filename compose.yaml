@@ -27,5 +27,24 @@ services:
       db:
         condition: service_healthy
 
+  policy-worker:
+    profiles: [scheduler]
+    build: .
+    command: [python, -m, app.modules.policies.scheduler, worker]
+    restart: on-failure
+    healthcheck:
+      disable: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-boso}:${POSTGRES_PASSWORD:-boso-local}@db:5432/${POSTGRES_DB:-boso}
+      MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-boso}:${POSTGRES_PASSWORD:-boso-local}@db:5432/${POSTGRES_DB:-boso}
+      POLICY_SCHEDULER_ENABLED: ${POLICY_SCHEDULER_ENABLED:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:

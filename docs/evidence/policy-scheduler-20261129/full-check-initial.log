@@ -1,0 +1,70 @@
+Running: C:\Users\USER\orca\BoSo-server-scheduler\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+Running: C:\Users\USER\orca\BoSo-server-scheduler\.venv\Scripts\python.exe -m ruff format --check .
+148 files already formatted
+Running: C:\Users\USER\orca\BoSo-server-scheduler\.venv\Scripts\python.exe -m pytest
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\USER\orca\BoSo-server-scheduler
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1
+collected 671 items
+
+tests\test_auth_api.py ................................................. [  7%]
+                                                                         [  7%]
+tests\test_auth_migrations.py .........................                  [ 11%]
+tests\test_auth_models.py ..................................             [ 16%]
+tests\test_auth_postgres.py ...                                          [ 16%]
+tests\test_auth_security.py ......................................       [ 22%]
+tests\test_backend_integration.py ..                                     [ 22%]
+tests\test_bootstrap.py ...............                                  [ 24%]
+tests\test_chat.py ................                                      [ 27%]
+tests\test_chat_migrations.py .                                          [ 27%]
+tests\test_database.py .....                                             [ 28%]
+tests\test_database_checks.py ..................                         [ 30%]
+tests\test_database_config.py .......................................... [ 36%]
+......                                                                   [ 37%]
+tests\test_notification_migrations.py .                                  [ 38%]
+tests\test_notifications.py ..........                                   [ 39%]
+tests\test_policy_api.py ...................                             [ 42%]
+tests\test_policy_api_postgres.py .                                      [ 42%]
+tests\test_policy_candidates.py ...........                              [ 44%]
+tests\test_policy_collection.py .........                                [ 45%]
+tests\test_policy_data.py .............................................. [ 52%]
+............                                                             [ 54%]
+tests\test_policy_detection.py ...............................           [ 58%]
+tests\test_policy_migrations.py ...................                      [ 61%]
+tests\test_policy_review_publication.py ................................ [ 66%]
+.............................................................            [ 75%]
+tests\test_policy_scheduler.py ...........................               [ 79%]
+tests\test_policy_user_impact.py ....................................... [ 85%]
+........                                                                 [ 86%]
+tests\test_todo_migrations.py .                                          [ 86%]
+tests\test_todos.py ................                                     [ 88%]
+tests\test_user_profile.py ............................................. [ 95%]
+..........                                                               [ 97%]
+tests\test_user_profile_migrations.py ...................                [100%]
+
+============================== warnings summary ===============================
+tests/test_database.py::test_alembic_environment_on_fresh_database
+tests/test_policy_migrations.py::test_sqlite_policy_upgrade_downgrade_preserves_prior_tables
+  C:\Users\USER\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py:144: SAWarning: Skipped unsupported reflection of expression-based index uq_users_email_ci
+    next(self.gen)
+
+tests/test_database.py::test_alembic_environment_on_fresh_database
+tests/test_policy_migrations.py::test_sqlite_policy_upgrade_downgrade_preserves_prior_tables
+  C:\Users\USER\orca\BoSo-server-scheduler\alembic\env.py:39: SAWarning: Skipped unsupported reflection of expression-based index uq_users_email_ci
+    context.run_migrations()
+
+tests/test_database.py::test_alembic_environment_on_fresh_database
+tests/test_policy_migrations.py::test_sqlite_policy_upgrade_downgrade_preserves_prior_tables
+  C:\Users\USER\orca\BoSo-server-scheduler\.venv\Lib\site-packages\alembic\ddl\impl.py:850: UserWarning: autogenerate skipping metadata-specified expression-based index 'uq_users_email_ci'; dialect 'sqlite' under SQLAlchemy 2.0.54 can't reflect these indexes so they can't be compared
+    util.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 671 passed, 6 warnings in 192.54s (0:03:12) =================
+Running: git diff --check
+README.md:191: new blank line at EOF.
+docs/architecture.md:80: new blank line at EOF.
+docs/implementation-plan.md:67: new blank line at EOF.

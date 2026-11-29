@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-29T06:18:14.813148+00:00",
+  "mode": "real_gov24_collection_and_detection",
+  "database": "disposable_local_postgresql17",
+  "gemini_called": false,
+  "published": false,
+  "keywords": [
+    "교통비",
+    "대중교통",
+    "K-패스"
+  ],
+  "collected_candidates": 56,
+  "first_detection": {
+    "new": 56,
+    "changed": 0,
+    "unchanged": 0
+  },
+  "repeat_detection": {
+    "new": 0,
+    "changed": 0,
+    "unchanged": 56
+  },
+  "status": "success",
+  "requests": 115,
+  "retries": 0
+}

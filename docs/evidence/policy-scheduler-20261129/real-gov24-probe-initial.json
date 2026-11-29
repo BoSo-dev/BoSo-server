@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-29T06:15:22.463413+00:00",
+  "mode": "real_gov24_http_probe",
+  "scope": "serviceList first page only; preliminary PowerShell stdin query",
+  "database_connected": false,
+  "gemini_called": false,
+  "status": "failed",
+  "code": "PUBLIC_DATA_REQUEST_FAILED",
+  "requests": 1,
+  "retries": 0,
+  "followup": "Explicit Unicode escape query succeeded; see real-gov24-probe.json"
+}

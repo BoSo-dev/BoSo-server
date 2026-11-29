@@ -2,6 +2,8 @@
 
 import json
 import re
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -23,7 +25,13 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class Gov24Client:
-    def __init__(self, key):
+    def __init__(self, key, *, max_attempts=1, wait=sleep):
+        if not 1 <= max_attempts <= 3:
+            raise CollectionError("PUBLIC_DATA_ATTEMPTS_INVALID")
+        self.max_attempts = max_attempts
+        self.wait = wait
+        self.requests = 0
+        self.retries = 0
         self.key = unquote(key.strip())
         if not self.key or any(c.isspace() for c in self.key):
             raise CollectionError("PUBLIC_DATA_KEY_INVALID")
@@ -36,8 +44,20 @@ class Gov24Client:
             BASE_URL + endpoint + "?" + query, headers={"Authorization": "Infuser " + self.key}
         )
         try:
-            with build_opener(NoRedirect).open(request, timeout=15) as response:
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
+            for attempt in range(self.max_attempts):
+                self.requests += 1
+                try:
+                    with build_opener(NoRedirect).open(request, timeout=15) as response:
+                        raw = response.read(MAX_RESPONSE_BYTES + 1)
+                    break
+                except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
+                    transient = (
+                        not isinstance(exc, HTTPError) or exc.code == 429 or 500 <= exc.code < 600
+                    )
+                    if not transient or attempt + 1 == self.max_attempts:
+                        raise
+                    self.retries += 1
+                    self.wait(2**attempt)
             if len(raw) > MAX_RESPONSE_BYTES:
                 raise ValueError
             data = json.loads(raw)

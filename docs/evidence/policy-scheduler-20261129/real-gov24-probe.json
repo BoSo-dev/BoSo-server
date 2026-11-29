@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-29T06:17:37.920401+00:00",
+  "mode": "real_gov24_http_probe",
+  "scope": "serviceList first page only",
+  "database_connected": false,
+  "gemini_called": false,
+  "status": "success",
+  "rows": 1,
+  "matched_total": 1,
+  "requests": 1,
+  "retries": 0
+}

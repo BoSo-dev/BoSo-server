@@ -127,7 +127,7 @@ uv run python -m scripts.detect_policy_changes /path/to/current-collection.json 
 
 AI는 `mode=detect`이고 status가 new/changed인 후보만 분석한다. 같은 candidate ID·입력 해시·프롬프트 버전의 반복 분석을 막는 것은 다음 AI 연동 단계에서 구현한다. unknown이나 승인 여부를 이 단계에서 판단하지 않는다.
 
-AI 결과 계약은 다음 단계 제안이며 이번 단계의 실행 결과가 아니다.
+AI 출력 계약 v1의 필드·행동·출처·오류·호출·검증 규칙은 [미검수 정책 AI 분석 출력 계약 v1](policy-ai-analysis-v1.md)에 확정했다. [공유 JSON Schema](contracts/policy-ai-analysis-output-v1.schema.json)와 [입력·출력 예시](contracts/policy-ai-analysis-v1.examples.json)를 함께 사용한다. 아래는 역할 요약이며 실행 함수나 저장 기능이 이미 구현됐다는 뜻이 아니다.
 
 - 입력 candidate ID, normalization version, before/after hash를 결과에 그대로 연결.
 - 모델·프롬프트·분석 계약 버전 및 실행 성공/실패 상태.

@@ -1,0 +1,616 @@
+{
+  "reviewed_on": "2026-11-29",
+  "scope": "previously_held_48",
+  "prior_decisions_sha256": "e1988c74205262c5a7db97304f435d3e1f01a951fc3248aa6b8dee55c9702acc",
+  "counts": {
+    "approved": 13,
+    "held": 35
+  },
+  "decisions": [
+    {
+      "external_id": "301000000129",
+      "title": "저소득계층 대학생 교통비 지원",
+      "agency": "서울특별시 중구",
+      "decision": "approved",
+      "reason": "중구 공식 청년정책 안내의 사업기간 2026.1~12와 연 496천원·반기 지급 확인. API의 3·9월 일정을 보존하고 상시 신청으로 오인하지 않도록 명시.",
+      "api_modified_on": "2026-10-21",
+      "detail_sha256": "58cdfb8aa99ad3dd7469b7d28e79eeb3e9d80abe5be47eb8f77617f68851ea84",
+      "evidence_urls": [
+        "https://www.junggu.seoul.kr/content.do?cmsid=16592"
+      ],
+      "policy_key": "gov24-301000000129",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "335000000104",
+      "title": "학교 밖 청소년 교통비 지원",
+      "agency": "부산광역시 금정구",
+      "decision": "held",
+      "reason": "2026년 금정구 예산서에 학교밖청소년 교통비 예산은 확인되나 지급 대상·조건 및 적용 시작일을 사업 공고로 추가 확정하지 못함.",
+      "api_modified_on": "2026-08-04",
+      "detail_sha256": "cc27d16c85a51aa8a6c6c92891e5763671543dfc33ba4eec6b5c7ebd5e9002b5",
+      "evidence_urls": [
+        "https://council.geumjeong.go.kr/index.geumj?contentsSid=2&file=32.pdf&path=yesan%2F2026"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "339000000104",
+      "title": "학교밖청소년 교통비 지원",
+      "agency": "부산광역시 사상구",
+      "decision": "held",
+      "reason": "2026 사상소식지에서는 만13~18세미만, 2021 소식지에서는 만9~18세로 안내. API 연령 상충이 해소되지 않아 보류.",
+      "api_modified_on": "2026-08-05",
+      "detail_sha256": "5a27da2de4bba572dbdb187df0c1d86a3aaf6fc2ff41de332a53ed35f732d92d",
+      "evidence_urls": [
+        "https://www.sasang.go.kr/news/board/list.sasang?boardId=BBS_0000100&categoryCode1=360&menuCd=DOM_000000911000000000",
+        "https://www.sasang.go.kr/news/board/view.sasang?boardId=BBS_0000100&dataSid=485533"
+      ],
+      "previous_reason": "지원대상 9~18세와 지원내용 13~18세가 상충. 연령 및 시행일 재확인 필요."
+    },
+    {
+      "external_id": "340000000133",
+      "title": "저소득 중증장애인 교통비 지원",
+      "agency": "부산광역시 기장군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-08-05",
+      "detail_sha256": "c6d00aa9d7c1ab2602f2da3a3dfd2b241bb05500f095c0ef132a6b5544967d59",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "357000000106",
+      "title": "저소득 등 청소년 교통비 지원",
+      "agency": "인천광역시 강화군",
+      "decision": "approved",
+      "reason": "강화군 2026-02-25 공지와 02-26 보도자료에서 2026년 3월 개편 적용 및 지급방식 확인. 개편 적용월의 시작을 03-01로 저장하며 최초 사업 창설일과 구분.",
+      "api_modified_on": "2026-08-12",
+      "detail_sha256": "af4a8c874efe805fa474ed7d3eb5c0959225f4e0f564e41e2c0c8bade06a0005",
+      "evidence_urls": [
+        "https://www.ganghwa.go.kr/open_content/main/bbs/bbsMsgDetail.do?bcd=notice&msg_seq=12161",
+        "https://www.ganghwa.go.kr/main/bbs/bbsMsgDetail.do?bcd=report&msg_seq=21786"
+      ],
+      "policy_key": "gov24-357000000106",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "357000000131",
+      "title": "강화군 임산부 교통비 지원",
+      "agency": "인천광역시 강화군",
+      "decision": "held",
+      "reason": "2026년 임신자 기준 및 출산자 소급 신청 5월 말 마감이 혼재. 실제 제도 시행일·현재 예외 재확인 필요.",
+      "api_modified_on": "2026-11-06",
+      "detail_sha256": "229be94b8dc74aa2a68e67e7c4d92a3c62bd2e31dc811178a3025498a28acb77",
+      "evidence_urls": [],
+      "previous_reason": "2026년 임신자 기준 및 출산자 소급 신청 5월 말 마감이 혼재. 실제 제도 시행일·현재 예외 재확인 필요."
+    },
+    {
+      "external_id": "359000000113",
+      "title": "「동구 맘택시 운영 사업」 교통비 지원 신청",
+      "agency": "전남광주통합특별시 동구",
+      "decision": "held",
+      "reason": "광역자치단체 명칭과 현재 지역 코드의 대응 및 임산부·영유아 별도 기간, 제도 시행일 확인 필요.",
+      "api_modified_on": "2026-11-04",
+      "detail_sha256": "d2d9e610da159acdb9d7e24c0ffb5d0ad2b26980a79077a9859b5f9cbc936269",
+      "evidence_urls": [],
+      "previous_reason": "광역자치단체 명칭과 현재 지역 코드의 대응 및 임산부·영유아 별도 기간, 제도 시행일 확인 필요."
+    },
+    {
+      "external_id": "362000000333",
+      "title": "전남광주통합특별시 북구 아이맘 교통비 지원",
+      "agency": "전남광주통합특별시 북구",
+      "decision": "held",
+      "reason": "광역자치단체 명칭과 지역 코드 대응 및 거주기간·자녀 조건, 제도 시행일 확인 필요.",
+      "api_modified_on": "2026-11-05",
+      "detail_sha256": "313b5cd6d6026d335a1df526efcaee988ad54c90408fe5d5250685777bd0dc77",
+      "evidence_urls": [],
+      "previous_reason": "광역자치단체 명칭과 지역 코드 대응 및 거주기간·자녀 조건, 제도 시행일 확인 필요."
+    },
+    {
+      "external_id": "373000000139",
+      "title": "울주군 임산부 출산장려 교통비 지원",
+      "agency": "울산광역시 울주군",
+      "decision": "approved",
+      "reason": "현행 울주군 출산장려 지원 조례 시행 2026-07-02 및 제14조의 진료일 기준 거주조건 확인. 군청 임산부 안내와 API 대조. 현재 법적 기준의 안내 시작일이며 최초 2019년 사업시행일과 구분.",
+      "api_modified_on": "2026-11-09",
+      "detail_sha256": "400295ee94ff4efdaad5dc53686cc55dfbdc92cfa69a336465b6e3a8a4602244",
+      "evidence_urls": [
+        "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2138177",
+        "https://tour.ulju.ulsan.kr/ulju/contents.do?mId=0902070200"
+      ],
+      "policy_key": "gov24-373000000139",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "373000000141",
+      "title": "울주군 난임부부 출산장려 교통비 지원",
+      "agency": "울산광역시 울주군",
+      "decision": "approved",
+      "reason": "현행 조례 시행 2026-07-02와 진료일 기준 거주조건 확인. 군청은 난임부부, API는 여성 난임시술자로 표현하여 성별 자동 조건 대신 실제 시술·배우자 자격을 확인 대상으로 남김.",
+      "api_modified_on": "2026-11-09",
+      "detail_sha256": "95df12646fad802c0855c2eab6bf16695edb07dfb8e7b6c80c7afabd6c208805",
+      "evidence_urls": [
+        "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2138177",
+        "https://tour.ulju.ulsan.kr/ulju/contents.do?mId=0902070200"
+      ],
+      "policy_key": "gov24-373000000141",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "390000000127",
+      "title": "광명시 노인 대중교통비 지원",
+      "agency": "경기도 광명시",
+      "decision": "approved",
+      "reason": "광명시의회 2023년 제276회 회의록의 전년도 3월31일 시행 발언과 제278회 2022년 3월 시행 기록을 대조. 2026년 제304·305회 및 복지로 현행 조건 확인.",
+      "api_modified_on": "2026-11-01",
+      "detail_sha256": "5000d8ea94b6fc99dcde6274753fa5147b2043584390096e4e53c0027cb01ffa",
+      "evidence_urls": [
+        "https://council.gm.go.kr/viewer/minutes.do?uid=40176",
+        "https://council.gm.go.kr/viewer/minutes.do?uid=40752",
+        "https://council.gm.go.kr/viewer/minutes.do?uid=41101",
+        "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004851"
+      ],
+      "policy_key": "gov24-390000000127",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "390000000430",
+      "title": "광명시 어린이청소년 대중교통비 지원",
+      "agency": "경기도 광명시",
+      "decision": "approved",
+      "reason": "광명시의회 제290회 2024년 회의록에서 4월15일 시행 확인. 2026년 제304·305회에서 9~18세와 지급 한도 확인하여 API 출생연도 예시를 배제. HTTP 신청 링크 미수록.",
+      "api_modified_on": "2026-11-01",
+      "detail_sha256": "37c5e9b28348c9e9575b344e765daeceafd89402fb456ef3628c60d375daa74e",
+      "evidence_urls": [
+        "https://council.gm.go.kr/viewer/minutes.do?uid=40754",
+        "https://council.gm.go.kr/viewer/minutes.do?uid=41101",
+        "https://council.gm.go.kr/viewer/minutes.do?uid=41142"
+      ],
+      "policy_key": "gov24-390000000430",
+      "previous_reason": "나이와 2026년 출생연도 예시 불일치. 정확한 연령 및 시행일 확인 필요. HTTP 신청 URL은 직접 저장하지 않음."
+    },
+    {
+      "external_id": "401000000120",
+      "title": "시흥형 기본교통비 지원 확대(시흥패스+(플러스))",
+      "agency": "경기도 시흥시",
+      "decision": "approved",
+      "reason": "시흥시 2025-05-07 공식 보도자료에서 2025-07-01 본격 시행과 연령별 기본·추가 지원 구분 확인. 현재 API의 같은 지원범위 대조. 경기도 정책과 통합관계를 본문에 명시.",
+      "api_modified_on": "2026-11-24",
+      "detail_sha256": "050a6c01f14e5f1f0b146b5063a3a947f303501dcc9dacac3dcdb2d83d8b7611",
+      "evidence_urls": [
+        "https://www.siheung.go.kr/media/bbs/view.do?bIdx=173576&mId=0100000000&ptIdx=82"
+      ],
+      "policy_key": "gov24-401000000120",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "402000000140",
+      "title": "군포시 어르신 교통비 지원",
+      "agency": "경기도 군포시",
+      "decision": "held",
+      "reason": "2026 경기도의회 군포 안내에서 만70세·분기4만원·국적·본인신청 확인. 공식 시행일 자료를 추가 확인하지 못했으며 2024-01-15 언론 보도만으로 확정하지 않음.",
+      "api_modified_on": "2026-11-09",
+      "detail_sha256": "9fff0557fcd71f72e39b0830542039c73d3550d8254e89e0303616bcd67f0670",
+      "evidence_urls": [
+        "https://m.ggc.go.kr/site/regional/communicate/view/16262"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "414000000449",
+      "title": "연천군 어르신 교통비 지원사업",
+      "agency": "경기도 연천군",
+      "decision": "approved",
+      "reason": "연천군 공식 공지의 사업시행일자 2024-07-01과 대상·한도·노선 범위 확인. 과거 공지의 고정 출생일은 쓰지 않고 현재 만65세 기준을 사용.",
+      "api_modified_on": "2026-10-27",
+      "detail_sha256": "3a954adfcf6d6c5afc41f1dd481bfa1b20ef6fe679ebbbe75202367cd3f76ea9",
+      "evidence_urls": [
+        "https://yeoncheon.go.kr/www/selectBbsNttView.do?bbsNo=8&key=3386&nttNo=86276"
+      ],
+      "policy_key": "gov24-414000000449",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "419100000007",
+      "title": "전입 청년 교통비 지원",
+      "agency": "강원특별자치도 원주시",
+      "decision": "held",
+      "reason": "수집 자료의 2026-05-01~06-19 모집 종료. 신규 접수로 게시하지 않음. 모집 마감과 사업 종료는 구분.",
+      "api_modified_on": "2026-11-13",
+      "detail_sha256": "5a198103f9d888c3ee9cf48541d10707c7abde3c64309e0fc425faf7cac1c262",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료의 2026-05-01~06-19 모집 종료. 신규 접수로 게시하지 않음. 모집 마감과 사업 종료는 구분."
+    },
+    {
+      "external_id": "421000000642",
+      "title": "임산부 교통비 지원",
+      "agency": "강원특별자치도 동해시",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-10-28",
+      "detail_sha256": "dc214cc7d5f47a022536461364d07fd15b118bf11d7a4768738b3d29c79328ce",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "433000000130",
+      "title": "농어촌학교 학생 교통비 지원",
+      "agency": "강원특별자치도 인제군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-10-21",
+      "detail_sha256": "e4af77605756e6cf4270c7ca851929ed5095a40ba56d4c18b8d74320e9162c31",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "442000000104",
+      "title": "저소득 중증장애인 교통비 지원",
+      "agency": "충청북도 보은군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-11-11",
+      "detail_sha256": "601adcabc1400437ef68a6ec7f2adb7e27a6b16aa8c35b197e222837d121a60c",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "449000000153",
+      "title": "임산부 교통비 지원",
+      "agency": "충청남도 천안시",
+      "decision": "approved",
+      "reason": "국가법령정보센터의 천안시 조례 제2827호 시행 2025-08-01과 제23조의 50만원 한도 확인. API의 8월1일 공포 전후 구분에 연도를 보완하고 소급 불가 보존.",
+      "api_modified_on": "2026-11-05",
+      "detail_sha256": "6a496bb89f064b28082e1ededcbe039b70dafe06720f82e8ddcc1868e82d93cc",
+      "evidence_urls": [
+        "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2061777"
+      ],
+      "policy_key": "gov24-449000000153",
+      "previous_reason": "8월 1일 조례 공포 전후 금액 차이가 있으나 해당 연도·정확한 적용 범위와 시행일 확인 필요."
+    },
+    {
+      "external_id": "449000000536",
+      "title": "어린이 · 청소년 교통비 지원",
+      "agency": "충청남도 천안시",
+      "decision": "held",
+      "reason": "개인 지원과 운수업계 손실보상 설명 혼재. 수혜자·연령 경계 및 시행일 확인 필요.",
+      "api_modified_on": "2026-11-10",
+      "detail_sha256": "0e41086aaa7caa370232814515f5cec924ac36f55382e8a9f7832a37872a39e9",
+      "evidence_urls": [],
+      "previous_reason": "개인 지원과 운수업계 손실보상 설명 혼재. 수혜자·연령 경계 및 시행일 확인 필요."
+    },
+    {
+      "external_id": "451000000122",
+      "title": "산모·신생아 건강관리사 교통비 지원",
+      "agency": "충청남도 보령시",
+      "decision": "held",
+      "reason": "신청 주체가 개인이 아닌 건강관리 업체. 기관 청구 절차와 적용일을 확인하기 전 개인용 정책 게시 보류.",
+      "api_modified_on": "2026-11-06",
+      "detail_sha256": "91c1187363d3ea07fa6b969e4921ff264f65fbf20b3942fb00614dffd47728cc",
+      "evidence_urls": [],
+      "previous_reason": "신청 주체가 개인이 아닌 건강관리 업체. 기관 청구 절차와 적용일을 확인하기 전 개인용 정책 게시 보류."
+    },
+    {
+      "external_id": "461000000120",
+      "title": "중증장애인 교통비 지원",
+      "agency": "충청남도 예산군",
+      "decision": "held",
+      "reason": "지원내용과 지원대상에서 자동차·활동지원 제외조건 누락 차이. 시행일과 제외범위 확인 필요.",
+      "api_modified_on": "2026-11-03",
+      "detail_sha256": "36ce4994bb867de904c5eaa965ea1f1811c9751feb3efc174010324e80b7c888",
+      "evidence_urls": [],
+      "previous_reason": "지원내용과 지원대상에서 자동차·활동지원 제외조건 누락 차이. 시행일과 제외범위 확인 필요."
+    },
+    {
+      "external_id": "472000000120",
+      "title": "저소득층 자녀 통학교통비 지급",
+      "agency": "전북특별자치도 완주군",
+      "decision": "held",
+      "reason": "완주군 공식 안내에서 분기12만원·고교 재학·수급/차상위·별도신청불필요 확인. 검증된 시행일과 현재 예산 조건은 미확정.",
+      "api_modified_on": "2026-11-10",
+      "detail_sha256": "9a88e741e8e70ca95aeaaf82c96965319438c32a6f4c9dc9c0eba770cdcfce15",
+      "evidence_urls": [
+        "https://www.wanju.go.kr/index.9is?contentUid=ff8080818b024d8e018b274f5c322bed"
+      ],
+      "previous_reason": "예산 확보 시/소진 시라는 조건만 있어 현재 예산·지급 가능 여부 및 시행일 확인 필요. 신청불필요임."
+    },
+    {
+      "external_id": "474000000120",
+      "title": "혈액투석환자 교통비 지원",
+      "agency": "전북특별자치도 무주군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-11-11",
+      "detail_sha256": "d2097efc7e00112552d8f89b7fcccc2d7589f22e0aedc5f78ce61ddbe630a4fa",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "484000000117",
+      "title": "장애인 교통비 지급",
+      "agency": "전남광주통합특별시 광양시",
+      "decision": "approved",
+      "reason": "광양시 공식 2026년 사업계획 PDF 230쪽(인쇄226쪽)에 장애인교통비·월2만원·2026-01-01 사업기간·기존4급 예외 확인. 광역 지역코드 자동매핑은 하지 않고 광양시 확인조건 유지.",
+      "api_modified_on": "2026-11-13",
+      "detail_sha256": "79c6dd7d7ba4f84725c4d80a5acfd78802bca5b6855501eb2aeb41259a02675f",
+      "evidence_urls": [
+        "https://gwangyang.go.kr/boardDownload.es?bid=0105&list_no=195023&seq=1"
+      ],
+      "policy_key": "gov24-484000000117",
+      "previous_reason": "광역자치단체 명칭과 지역 코드 대응, 거주 범위 및 시행일 확인 필요."
+    },
+    {
+      "external_id": "484000000396",
+      "title": "난임부부 교통비 등 지원",
+      "agency": "전남광주통합특별시 광양시",
+      "decision": "approved",
+      "reason": "광양시 공식 사업계획 PDF 923쪽(인쇄919쪽)에 해당 사업기간 2026-01-01과 지역별 금액 확인. 공식 보건소 현행 안내로 시술 종료 후 3개월 신청을 보완. 광역 지역코드 자동매핑하지 않음.",
+      "api_modified_on": "2026-11-18",
+      "detail_sha256": "9916a16f7d593d6c6686bb2a2eea9fc9be4811669aefa1e6e70231aa8d71ac20",
+      "evidence_urls": [
+        "https://gwangyang.go.kr/boardDownload.es?bid=0105&list_no=195023&seq=1",
+        "https://gwangyang.go.kr/menu.es?mid=a11209060423"
+      ],
+      "policy_key": "gov24-484000000396",
+      "previous_reason": "광역자치단체 명칭과 지역 코드 대응, 시술 지역별 금액 및 시행일 확인 필요."
+    },
+    {
+      "external_id": "493000000152",
+      "title": "산모·신생아 건강관리사 교통비 지원",
+      "agency": "전남광주통합특별시 해남군",
+      "decision": "held",
+      "reason": "수혜자가 건강관리 제공인력. 지역 코드·거리·기관 절차 및 시행일 확인 필요.",
+      "api_modified_on": "2026-04-29",
+      "detail_sha256": "56bdeb776fabff60807c689d982e73df233240381221c268a4bd779b73156c27",
+      "evidence_urls": [],
+      "previous_reason": "수혜자가 건강관리 제공인력. 지역 코드·거리·기관 절차 및 시행일 확인 필요."
+    },
+    {
+      "external_id": "499000000102",
+      "title": "임산부 교통비 지원",
+      "agency": "전남광주통합특별시 완도군",
+      "decision": "held",
+      "reason": "광역자치단체 명칭과 지역 코드 대응, 임신 조건 및 시행일 확인 필요.",
+      "api_modified_on": "2026-08-20",
+      "detail_sha256": "735c8ee192e786ce54bb294192bd7c0d0b14767e5f8e212c2d570500d60be27b",
+      "evidence_urls": [],
+      "previous_reason": "광역자치단체 명칭과 지역 코드 대응, 임신 조건 및 시행일 확인 필요."
+    },
+    {
+      "external_id": "509000000112",
+      "title": "가정위탁아동 중고교생 교통비 지원",
+      "agency": "경상북도 영주시",
+      "decision": "held",
+      "reason": "영주시 공식 가정위탁 안내와 복지로 교통비 항목 확인. 적용 시작일·출석일별 지급기준의 현행 범위를 확정하지 못함.",
+      "api_modified_on": "2026-10-22",
+      "detail_sha256": "7d59c34240a1cb6afe9cf77ff5b4ac16b1f62654aaf4149d2c9a76c94438270b",
+      "evidence_urls": [
+        "https://www.yeongju.go.kr/open_content/main/page.do?mnu_uid=4022",
+        "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002244"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "511000000116",
+      "title": "난임 시술 관련 교통비 지원",
+      "agency": "경상북도 상주시",
+      "decision": "held",
+      "reason": "상주시 공식 안내로 연5회·차수당5만원·관내 난임시술 대상 확인. 적용 시작일과 API의 1개월 신청 기한 교차 확인은 미완료.",
+      "api_modified_on": "2026-11-18",
+      "detail_sha256": "6882c851cef29fe9d399cbba6dae6869c20d3444772162301a2ca7d840c4c0f1",
+      "evidence_urls": [
+        "https://www.sangju.go.kr/page/16645/11786.tc"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "515000000164",
+      "title": "625참전유공자 교통비지원",
+      "agency": "경상북도 의성군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-11-11",
+      "detail_sha256": "bf28a7921d667b06da9c2e9b17ab3abf91869bee5cdcef18a139dd211a677603",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "526000000103",
+      "title": "희귀난치성질환자 수진 교통비 지원",
+      "agency": "경상북도 울릉군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-10-27",
+      "detail_sha256": "f902c1c802aa2b1b26843ea2256944d8f3ce17b63e5b83574f3b08c6b680e86f",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "526000000107",
+      "title": "장애진단 수진교통비 지원",
+      "agency": "경상북도 울릉군",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-10-25",
+      "detail_sha256": "f3908f0b8b2621d43b3ecbf5c495777604b9632e12e012d66d067e269cf948ea",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "537000000192",
+      "title": "임신부 교통비 등 지원사업",
+      "agency": "경상남도 거제시",
+      "decision": "held",
+      "reason": "거제시 공식 2026 보건소 안내에서 20만원·보건소 등록 임신부 조건 확인. 조례의 일반 시행일을 해당 교통비 사업 최초 적용일로 추정하지 않음.",
+      "api_modified_on": "2026-10-26",
+      "detail_sha256": "ae81da2abf5229cb987983ac177a04546400ef3f895f0ded88a1dfece2f4cd79",
+      "evidence_urls": [
+        "https://tour.geoje.go.kr/index.geoje?menuCd=DOM_000010003012000000"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "611000000116",
+      "title": "한부모가족 자녀 교통비 등 지원",
+      "agency": "서울특별시",
+      "decision": "held",
+      "reason": "2026년 서울 공식 자료의 중위소득65%·분기 교통비108000원과 API의 60%·86400원이 다름. 적용 개정일 및 교육비 부분까지 확정하기 전 보류.",
+      "api_modified_on": "2025-11-27",
+      "detail_sha256": "93ff132b06a48c548ed36f182a67f387e08c017e46d1818879c993aa141a1e35",
+      "evidence_urls": [
+        "https://www.sd.go.kr/statistics/viewTnStatsSquareU.do?key=2473&statsNo=945",
+        "https://bokji.gangnam.go.kr/board/BBS_SUPPORT/1542/view.do?mid=ID03_02"
+      ],
+      "previous_reason": "2025년 수정 자료의 중위소득·급여액이 현행인지 미확인. 적용일과 현재 기준 대조 필요."
+    },
+    {
+      "external_id": "626000000144",
+      "title": "한부모가족자녀 교통비 지원",
+      "agency": "부산광역시",
+      "decision": "held",
+      "reason": "부산시 공식 2026 한부모 지원 안내 확인. 기존 API와 동일한 연계급여의 적용 시작일을 확정하지 못해 보류 유지.",
+      "api_modified_on": "2026-04-30",
+      "detail_sha256": "efc33b068eb3a9cc44b94e7db99b94ce0cd7229b34dfa804bb135d49cf2cced4",
+      "evidence_urls": [
+        "https://www.busan.go.kr/depart/family0202"
+      ],
+      "previous_reason": "별도 신청 불필요한 연계 급여. 현행 지급단가·적용일 확인 전 자동 신청 행동을 만들지 않음."
+    },
+    {
+      "external_id": "628000000735",
+      "title": "인천광역시 임산부 교통비 지원",
+      "agency": "인천광역시",
+      "decision": "approved",
+      "reason": "인천시 공식 현행 안내와 2025-10-01 보도자료에서 전기차 현금 지원 개편일 확인. 전기차 충전비가 포인트 사용처가 아니라는 설명을 지원 불가로 일반화하지 않음.",
+      "api_modified_on": "2026-11-05",
+      "detail_sha256": "02c8d0dc72e3b247edad54f8e038a0123747dd2d97e60159dddb8a4ac6ef0e6c",
+      "evidence_urls": [
+        "https://www.incheon.go.kr/earlychild/EC060103",
+        "https://www.incheon.go.kr/mayor_8/MA040101/view?repSeq=DOM_0000000013230801"
+      ],
+      "policy_key": "gov24-628000000735",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "629000000807",
+      "title": "광주형 대중교통비 지원(광주G-패스)",
+      "agency": "전남광주통합특별시",
+      "decision": "held",
+      "reason": "지역 코드 대응 및 2026년 K-패스 개편에 따른 환급률·기준의 현행성 확인 필요.",
+      "api_modified_on": "2026-11-11",
+      "detail_sha256": "94fe2be6fa3983f6202db91c8e9fd9990d384175de1752d8af03958a1f779b9f",
+      "evidence_urls": [],
+      "previous_reason": "지역 코드 대응 및 2026년 K-패스 개편에 따른 환급률·기준의 현행성 확인 필요."
+    },
+    {
+      "external_id": "641000000671",
+      "title": "분만취약지 임산부 교통비 지원",
+      "agency": "경기도",
+      "decision": "held",
+      "reason": "연천군 공식 안내에 예산 소진으로 2026-11-30 신규접수 마감 공지. 6개 시군 공통으로 신청 가능하다고 게시하지 않음.",
+      "api_modified_on": "2026-10-26",
+      "detail_sha256": "d67363e886908def8ec5e2c0c879ff2fafeb286437f5ad4a0ce63164f21cb62d",
+      "evidence_urls": [],
+      "previous_reason": "연천군 공식 안내에 예산 소진으로 2026-11-30 신규접수 마감 공지. 6개 시군 공통으로 신청 가능하다고 게시하지 않음."
+    },
+    {
+      "external_id": "643000000739",
+      "title": "군 지역 임산부 교통비 지원",
+      "agency": "충청북도",
+      "decision": "held",
+      "reason": "충북 공식 2026-09-03 예산 소진 안내에서 진천군은 09-14 접수 마감, 보은·옥천·영동·증평·괴산·음성은 접수 유지/지급 지연으로 구분. 일괄 신청가능·지급확정으로 게시 불가.",
+      "api_modified_on": "2026-10-22",
+      "detail_sha256": "f00c8cb215895398507b927806671df2b66e7b7af96011c52b66ebd6d0614256",
+      "evidence_urls": [
+        "https://gachi.chungbuk.go.kr/portal/bbs/B0000001/view.do?menuNo=200040&nttId=868"
+      ],
+      "previous_reason": "공식 괴산·증평 안내와 API의 정액/한도 및 외국인 세부조건 차이. 최초 적용일·시군별 범위 확인 필요."
+    },
+    {
+      "external_id": "644000000837",
+      "title": "수도권 철도 정기승차권 교통비 지원",
+      "agency": "충청남도",
+      "decision": "approved",
+      "reason": "아산시 공식 2024년 3월 정책 안내에서 2024년 1월 철도 정기승차권부터 지원, 4월 접수를 구분. API 현행 25%·연100만원·3개월 신청기한 대조.",
+      "api_modified_on": "2026-11-12",
+      "detail_sha256": "3706b6a74ce693177708b9a0a8698e909dcf6d01aef6be2700a3150929b60551",
+      "evidence_urls": [
+        "https://www.asan.go.kr/naeil/board/?m_mode=view&pds_no=2024032615082311647&tb_nm=notice"
+      ],
+      "policy_key": "gov24-644000000837",
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "647000000189",
+      "title": "어르신 대중교통 무료승차 지원",
+      "agency": "경상북도",
+      "decision": "held",
+      "reason": "성주군 2026 현행 안내는 만70세 및 2025-07-01부터 9개지역 통합카드 사용범위를 명시. API의 경북22개 시군 정책 전체와 동일하게 일반화하지 않고 보류 유지.",
+      "api_modified_on": "2026-04-28",
+      "detail_sha256": "a4daa6e74931c5d9a89401656be2d6f7b1ba1b1a594a3c935624e71c80a254da",
+      "evidence_urls": [
+        "https://www.sj.go.kr/page.do?mnu_uid=4780"
+      ],
+      "previous_reason": "1955-07-01 이전 출생과 70세 이상 표현의 기준일 불명확. 근거 법규가 LED조명 조례로 연결되어 검수 불통과."
+    },
+    {
+      "external_id": "648000001131",
+      "title": "경남형 대중교통비 지원(경남패스)",
+      "agency": "경상남도",
+      "decision": "held",
+      "reason": "정률제·정액제·4~9월 한시혜택·10~12월 연장 및 어르신 횟수 조건 상충. 현행 버전의 세부 조건 대조 전 보류.",
+      "api_modified_on": "2026-11-04",
+      "detail_sha256": "251b06cfd4d6c3b7b5ee4884606717391348e753a556b93b04d324d794e88005",
+      "evidence_urls": [],
+      "previous_reason": "정률제·정액제·4~9월 한시혜택·10~12월 연장 및 어르신 횟수 조건 상충. 현행 버전의 세부 조건 대조 전 보류."
+    },
+    {
+      "external_id": "650000000214",
+      "title": "저소득층 희귀난치성 및 중증질환자 교통비 지원",
+      "agency": "제주특별자치도",
+      "decision": "held",
+      "reason": "650000000261과 유사 지원의 관할·중복 관계 및 적용일 확인 필요.",
+      "api_modified_on": "2026-11-11",
+      "detail_sha256": "488a1b38233648c279bf925da1d4276effe420b96b0f812338097bf4929c113e",
+      "evidence_urls": [],
+      "previous_reason": "650000000261과 유사 지원의 관할·중복 관계 및 적용일 확인 필요."
+    },
+    {
+      "external_id": "650000000227",
+      "title": "중증장애인 교통비 지원",
+      "agency": "제주특별자치도",
+      "decision": "held",
+      "reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능.",
+      "api_modified_on": "2026-11-06",
+      "detail_sha256": "ccab690df3fbd10b2ae0314890fc70b7592dced67a85dc4675ea81fc866a55e9",
+      "evidence_urls": [],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    },
+    {
+      "external_id": "650000000261",
+      "title": "희귀난치성 중증질환자 교통비 지원",
+      "agency": "제주특별자치도",
+      "decision": "held",
+      "reason": "650000000214와 유사 지원의 관할·중복 관계 및 적용일 확인 필요.",
+      "api_modified_on": "2026-11-09",
+      "detail_sha256": "043c577be919ee526175f1c58db972d45efd6e8a14dd8a2c448727bd9feb6c7c",
+      "evidence_urls": [],
+      "previous_reason": "650000000214와 유사 지원의 관할·중복 관계 및 적용일 확인 필요."
+    },
+    {
+      "external_id": "748000000220",
+      "title": "학교밖 청소년 교통비 지원",
+      "agency": "울산광역시교육청",
+      "decision": "held",
+      "reason": "2026 울산교육청 공식 안내에서 대리 등록·충전 예외가 있어 API의 본인방문필수 문구를 그대로 게시할 수 없음. 시행 시작일 및 예외 상세 검토 필요.",
+      "api_modified_on": "2026-10-23",
+      "detail_sha256": "52e13bf43b1c599470c211f53e8fbe539d7752613f411909ce0ca8ba5df74a46",
+      "evidence_urls": [
+        "https://use.go.kr/news/user/bbs/BD_selectBbs.do?q_bbsDocNo=20260120153242526&q_bbsSn=1005",
+        "https://use.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=2356"
+      ],
+      "previous_reason": "수집 자료에는 현행 지원 안내가 있으나 검증된 적용 시작일이 없음. 수정일·등록일·상시 신청을 시행일로 대체하지 않음. 세부 조건과 공식 시행 근거 확인 후 등록 가능."
+    }
+  ]
+}

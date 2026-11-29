@@ -19,7 +19,10 @@ def lock_policy(db: Session, policy_key: str, is_example: bool):
         .values(policy_key=policy_key, is_example=is_example)
         .on_conflict_do_nothing(index_elements=[Policy.policy_key])
     )
-    return db.scalar(select(Policy).where(Policy.policy_key == policy_key).with_for_update())
+    # Do not block FK KEY SHARE held by a To-Do writer that already owns a user lock.
+    return db.scalar(
+        select(Policy).where(Policy.policy_key == policy_key).with_for_update(key_share=True)
+    )
 
 
 def versions(db: Session, policy_id):

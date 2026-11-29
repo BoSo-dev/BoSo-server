@@ -17,12 +17,11 @@ def owned(db, user_id, todo_id, *, lock=False):
     return db.scalar(statement.execution_options(populate_existing=True))
 
 
-def all_owned(db, user_id):
-    return db.scalars(
-        select(UserTodo)
-        .where(UserTodo.user_id == user_id)
-        .execution_options(populate_existing=True)
-    ).all()
+def all_owned(db, user_id, policy_ids=None):
+    statement = select(UserTodo).where(UserTodo.user_id == user_id)
+    if policy_ids is not None:
+        statement = statement.where(UserTodo.policy_id.in_(policy_ids))
+    return db.scalars(statement.execution_options(populate_existing=True)).all()
 
 
 def page(db, user_id, status, limit, offset):

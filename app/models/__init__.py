@@ -7,6 +7,7 @@ from app.modules.policies.models import (
     Policy,
     PolicyAction,
     PolicyCandidate,
+    PolicyCollectionState,
     PolicySource,
     PolicyVersion,
 )
@@ -21,6 +22,7 @@ __all__ = [
     "Policy",
     "PolicyAction",
     "PolicyCandidate",
+    "PolicyCollectionState",
     "PolicySource",
     "PolicyVersion",
     "RefreshToken",

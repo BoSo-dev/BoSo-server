@@ -174,4 +174,8 @@ scripts/         # 공통 검사 진입점
 uv run python -m scripts.import_policies examples/policies.example.json
 ```
 
-`--apply`를 명시하면 `DATABASE_URL`의 DB에 배치 전체를 트랜잭션으로 등록합니다. 스키마를 자동 생성하지 않습니다. 대상·권한을 확인하기 전에는 실제 Supabase에서 실행하지 마세요. revision `20261127_0003`은 네 정책 테이블과 PostgreSQL RLS 기본 차단을 추가하며 실제 Supabase에는 적용하지 않았습니다. API 수집기는 아직 구현하지 않았으므로 `PUBLIC_DATA_API_KEY`는 이 CLI에서 사용하지 않습니다.
+`--apply`를 명시하면 `DATABASE_URL`의 DB에 배치 전체를 트랜잭션으로 등록합니다. 스키마를 자동 생성하지 않습니다. 대상·권한을 확인하기 전에는 실제 Supabase에서 실행하지 마세요. revision `20261127_0003`은 네 정책 테이블과 PostgreSQL RLS 기본 차단을 추가하며 실제 Supabase에는 적용하지 않았습니다. 공공데이터 수집은 `scripts.collect_policies`로 별도 실행하며 `PUBLIC_DATA_API_KEY`는 수집에만 사용합니다. 검수 정책 등록 CLI는 이 키를 사용하지 않습니다.
+
+## 정책 신규·변경 감지
+
+수집 파일의 비공개 비교·후보 저장은 [1단계 실행 및 AI 전달 계약](docs/policy-change-detection.md)을 따른다. 공개 정책 등록·AI 분석·자동 게시와 구분하며 기본 명령은 DB에 접속하지 않는다.

@@ -179,3 +179,7 @@ uv run python -m scripts.import_policies examples/policies.example.json
 ## 정책 신규·변경 감지
 
 수집 파일의 비공개 비교·후보 저장은 [1단계 실행 및 AI 전달 계약](docs/policy-change-detection.md)을 따른다. 공개 정책 등록·AI 분석·자동 게시와 구분하며 기본 명령은 DB에 접속하지 않는다.
+
+# 정책 AI 분석·검수 승인
+
+수집 후보의 비공개 AI 분석, 명시적 검수 승인, 기존 정책 버전 등록 CLI는 [실행 안내](docs/policy-review-publication.md)를 따른다. 병합된 AI 패키지의 고정 SHA와 검수·모델 품질 검증 범위를 함께 확인한다.

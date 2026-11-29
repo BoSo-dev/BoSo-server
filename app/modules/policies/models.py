@@ -177,3 +177,68 @@ class PolicyAction(Base):
         UniqueConstraint("version_id", "action_key", name="uq_policy_actions_key"),
         Index("ix_policy_actions_due_date", "due_date"),
     )
+
+
+class PolicyAnalysisRun(Base):
+    """One immutable outcome per analysis attempt; a short-lived claim precedes AI IO."""
+
+    __tablename__ = "policy_analysis_runs"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(
+        Uuid, ForeignKey("policy_candidates.id", ondelete="RESTRICT"), nullable=False
+    )
+    analysis_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    packet: Mapped[dict] = mapped_column(JSON, nullable=False)
+    configuration: Mapped[dict] = mapped_column(JSON, nullable=False)
+    base_version_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("policy_versions.id", ondelete="RESTRICT")
+    )
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    failure_code: Mapped[str | None] = mapped_column(String(64))
+    retryable: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    lease_until: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (
+        UniqueConstraint("analysis_key", "attempt", name="uq_policy_analysis_attempt"),
+        CheckConstraint("length(analysis_key) = 64", name="ck_policy_analysis_key"),
+        CheckConstraint("attempt BETWEEN 1 AND 3", name="ck_policy_analysis_attempt"),
+        CheckConstraint(
+            "status IN ('running','success','partial','failed')", name="ck_policy_analysis_status"
+        ),
+        Index("ix_policy_analysis_candidate", "candidate_id", "created_at"),
+    )
+
+
+class PolicyReview(Base):
+    """Explicit operator approval and its immutable reviewed publication payload."""
+
+    __tablename__ = "policy_reviews"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    analysis_id: Mapped[UUID] = mapped_column(
+        Uuid, ForeignKey("policy_analysis_runs.id", ondelete="RESTRICT"), nullable=False
+    )
+    approval_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="approved")
+    published_version_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("policy_versions.id", ondelete="RESTRICT")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    __table_args__ = (
+        UniqueConstraint("analysis_id", "approval_hash", name="uq_policy_review_payload"),
+        CheckConstraint("length(approval_hash) = 64", name="ck_policy_review_hash"),
+        CheckConstraint(
+            "status IN ('approved','published','unchanged')", name="ck_policy_review_status"
+        ),
+    )

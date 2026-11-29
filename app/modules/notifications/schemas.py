@@ -42,3 +42,17 @@ class NotificationSyncResult(BaseModel):
     created: int
     todo_created: int
     todo_archived: int
+
+
+class PolicyEventItem(NotificationItem):
+    todo_id: UUID | None
+    kind: Literal["policy_changed"]
+    policy_id: UUID
+    policy_version_id: UUID
+
+
+class PolicyEventPage(BaseModel):
+    items: list[PolicyEventItem]
+    total: int
+    limit: int
+    offset: int

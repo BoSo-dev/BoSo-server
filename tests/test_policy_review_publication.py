@@ -35,9 +35,10 @@ from app.modules.policies.analysis_service import (
     candidate_packet,
     installed_ai_commit,
 )
-from app.modules.policies.analysis_validation import HASHES, validate_output
+from app.modules.policies.analysis_validation import HASHES, validate_output, validate_packet
+from app.modules.policies.candidate_service import digest
 from app.modules.policies.collector import SOURCE_URL
-from app.modules.policies.detection_service import detect_changes
+from app.modules.policies.detection_service import business_payload, detect_changes
 from app.modules.policies.review_service import ReviewApprovalInput, approve_review, publish_review
 from app.modules.policies.schemas import PolicyImportFile
 from app.modules.policies.service import PolicyImportError, import_policies, today_kst
@@ -608,3 +609,130 @@ def test_publication_rollback_preserves_approval(workflow_engine, examples, sett
     with Session(workflow_engine) as db:
         assert db.get(PolicyReview, UUID(recorded["approval_id"])).status == "approved"
     assert publish(workflow_engine, recorded, approval)["created"] == 1
+
+
+def change_parent_targets(output, *, root=False):
+    for entry in output["extraction"]["evidence"]:
+        if entry["evidence_id"].startswith(("x_before_", "x_after_")):
+            index = entry["targets"][0].split("/")[2]
+            entry["targets"] = ["/changes" if root else f"/changes/{index}"]
+
+
+def validate_example(case):
+    output = case["output"]
+    validate_output(
+        output,
+        case["input"],
+        {"model": output["model"], "prompt_version": output["prompt_version"]},
+    )
+
+
+@pytest.mark.parametrize("root", [False, True], ids=["change-item", "changes-array"])
+def test_change_description_accepts_parent_target(examples, root):
+    case = deepcopy(examples[1])
+    change_parent_targets(case["output"], root=root)
+    # Both sides' numeric facts must remain supported by their respective raw quotes.
+    case["output"]["extraction"]["data"]["changes"][0]["description"] = (
+        "월 10,000원에서 20,000원으로 변경"
+    )
+    validate_example(case)
+
+
+@pytest.mark.parametrize(
+    "defect",
+    [
+        "missing-before",
+        "missing-after",
+        "wrong-side",
+        "wrong-quote",
+        "invented-number",
+        "sibling-target",
+        "before-current-fact",
+        "date-parent-only",
+        "url-parent-only",
+    ],
+)
+def test_parent_targets_do_not_bypass_grounding(examples, defect):
+    case = deepcopy(examples[1])
+    change_parent_targets(case["output"])
+    output = case["output"]
+    task = output["extraction"]
+    refs = {e["evidence_id"]: e for e in task["evidence"]}
+    if defect in {"missing-before", "missing-after"}:
+        removed = "x_before_benefit" if defect == "missing-before" else "x_after_benefit"
+        task["evidence"] = [e for e in task["evidence"] if e["evidence_id"] != removed]
+    elif defect == "wrong-side":
+        refs["x_before_benefit"]["side"] = "after"
+    elif defect == "wrong-quote":
+        refs["x_before_benefit"]["quote"] = "원문에 없는 문장"
+    elif defect == "invented-number":
+        task["data"]["changes"][0]["description"] = "월 999,999원으로 변경"
+    elif defect == "sibling-target":
+        refs["x_before_benefit"]["targets"] = ["/changes/1"]
+    elif defect == "before-current-fact":
+        refs["x_before_benefit"]["targets"].append("/benefits")
+    elif defect == "date-parent-only":
+        refs["x_application"]["targets"] = ["/application_period"]
+    else:
+        refs["x_url"]["targets"] = ["/actions/0", "/actions/1"]
+    with pytest.raises(PolicyImportError, match="EVIDENCE_INVALID"):
+        validate_example(case)
+
+
+REGION_TEST_NAMES = [
+    ("seoul", "서울", "서울특별시"),
+    ("busan", "부산", "부산광역시"),
+    ("daegu", "대구", "대구광역시"),
+    ("incheon", "인천", "인천광역시"),
+    ("gwangju", "광주", "광주광역시"),
+    ("daejeon", "대전", "대전광역시"),
+    ("ulsan", "울산", "울산광역시"),
+    ("sejong", "세종", "세종특별자치시"),
+    ("gyeonggi", "경기", "경기도"),
+    ("gangwon", "강원", "강원특별자치도"),
+    ("chungbuk", "충북", "충청북도"),
+    ("chungnam", "충남", "충청남도"),
+    ("jeonbuk", "전북", "전북특별자치도"),
+    ("jeonnam", "전남", "전라남도"),
+    ("gyeongbuk", "경북", "경상북도"),
+    ("gyeongnam", "경남", "경상남도"),
+    ("jeju", "제주", "제주특별자치도"),
+]
+
+
+def regional_example(examples, code, name):
+    # Replace source and quotes together; facts are still checked against fixed raw input.
+    case = json.loads(json.dumps(examples[0], ensure_ascii=False).replace("서울", name))
+    case["output"]["extraction"]["data"]["eligibility"]["region_codes"] = [code]
+    item = case["input"]["items"][0]
+    item["after_hash"] = digest(business_payload(item["after"]))
+    item["after_raw_hash"] = digest(item["after"])
+    case["output"]["input_hashes"] = {key: item[key] for key in HASHES}
+    validate_packet(case["input"], case["output"]["candidate_id"])
+    return case
+
+
+@pytest.mark.parametrize(
+    "code,name",
+    [(code, name) for code, short, formal in REGION_TEST_NAMES for name in (short, formal)]
+    + [("gangwon", "강원도"), ("jeonbuk", "전라북도"), ("jeju", "제주도")],
+)
+def test_region_formal_and_short_names_are_grounded(examples, code, name):
+    validate_example(regional_example(examples, code, name))
+
+
+@pytest.mark.parametrize("defect", ["other-region", "invented-age", "wrong-quote", "wrong-side"])
+def test_region_alias_does_not_bypass_grounding(examples, defect):
+    case = regional_example(examples, "chungbuk", "충청북도")
+    task = case["output"]["extraction"]
+    ref = next(e for e in task["evidence"] if e["evidence_id"] == "x_target")
+    if defect == "other-region":
+        task["data"]["eligibility"]["region_codes"] = ["chungnam"]
+    elif defect == "invented-age":
+        task["data"]["eligibility"]["age_min"] = 20
+    elif defect == "wrong-quote":
+        ref["quote"] = "충북 거주 만 19세 이상입니다."
+    else:
+        ref["side"] = "before"
+    with pytest.raises(PolicyImportError, match="EVIDENCE_INVALID"):
+        validate_example(case)

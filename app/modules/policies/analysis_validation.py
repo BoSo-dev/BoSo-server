@@ -16,6 +16,16 @@ from app.modules.policies.service import PolicyImportError
 from app.modules.users.constants import REGION_CODES, REGION_LABELS
 
 HASHES = ("before_hash", "after_hash", "before_raw_hash", "after_raw_hash")
+# Other formal names contain the existing short label (e.g. 서울특별시, 강원특별자치도).
+REGION_PATTERNS = dict(zip(REGION_CODES, REGION_LABELS, strict=True))
+REGION_PATTERNS.update(
+    chungbuk="충북|충청북도",
+    chungnam="충남|충청남도",
+    jeonbuk="전북|전라북도",
+    jeonnam="전남|전라남도",
+    gyeongbuk="경북|경상북도",
+    gyeongnam="경남|경상남도",
+)
 TRANSIENT = {"AI_PROVIDER_TIMEOUT", "AI_PROVIDER_RATE_LIMITED", "AI_PROVIDER_UNAVAILABLE"}
 MESSAGES = {
     "AI_INVALID_INPUT": "분석 입력 계약을 확인하세요.",
@@ -204,7 +214,7 @@ def validate_task(name, task, item):
                     "/eligibility/transport_modes/",
                 )
             ):
-                label = dict(zip(REGION_CODES, REGION_LABELS, strict=True)).get(
+                label = REGION_PATTERNS.get(
                     value,
                     {
                         "k_pass": "K-패스|K패스|k_pass",
@@ -292,7 +302,15 @@ def validate_task(name, task, item):
                             continue
                         if old not in (None, "", [], {}):
                             raise ValueError
-        refs = [e for e in evidence if f"/changes/{i}/description" in e["targets"]]
+        description_path = f"/changes/{i}/description"
+        # A parent target supports its subtree; side-specific facts were checked above.
+        refs = [
+            e
+            for e in evidence
+            if any(
+                description_path == t or description_path.startswith(t + "/") for t in e["targets"]
+            )
+        ]
         if not refs or not numbers(change["description"]) <= set().union(
             *(numbers(e["quote"]) for e in refs)
         ):

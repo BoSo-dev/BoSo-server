@@ -6,8 +6,10 @@ from app.modules.notifications.models import Notification
 from app.modules.policies.models import (
     Policy,
     PolicyAction,
+    PolicyAnalysisRun,
     PolicyCandidate,
     PolicyCollectionState,
+    PolicyReview,
     PolicySource,
     PolicyVersion,
 )
@@ -21,8 +23,10 @@ __all__ = [
     "Notification",
     "Policy",
     "PolicyAction",
+    "PolicyAnalysisRun",
     "PolicyCandidate",
     "PolicyCollectionState",
+    "PolicyReview",
     "PolicySource",
     "PolicyVersion",
     "RefreshToken",

@@ -44,6 +44,9 @@ def main(argv=None):
     parser.add_argument(
         "--apply", action="store_true", help="Write the entire file in one transaction"
     )
+    parser.add_argument(
+        "--approval", help="Recorded operator approval UUID; required for real publication"
+    )
     args = parser.parse_args(argv)
     engine = None
     try:
@@ -59,6 +62,8 @@ def main(argv=None):
                 )
             )
             return 0
+        if any(not item.is_example for item in batch.policies) and not args.approval:
+            raise PolicyImportError("POLICY_APPROVAL_REQUIRED")
         settings = get_settings()
         url = settings.get_database_url()
         if any(item.is_example for item in batch.policies):
@@ -73,7 +78,16 @@ def main(argv=None):
                 raise PolicyImportError("POLICY_EXAMPLE_TARGET_FORBIDDEN")
         engine = make_engine(url, null_pool=True)
         with Session(engine) as db, db.begin():
-            counts = import_policies(db, batch)
+            if any(not item.is_example for item in batch.policies):
+                from uuid import UUID
+
+                from app.modules.policies.review_service import publish_review
+
+                if not args.approval:
+                    raise PolicyImportError("POLICY_APPROVAL_REQUIRED")
+                counts = publish_review(db, UUID(args.approval), batch)
+            else:
+                counts = import_policies(db, batch)
         # A success is printed only after the transaction committed.
         print(json.dumps({"status": "ok", **counts}))
         return 0

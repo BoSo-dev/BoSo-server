@@ -1,0 +1,1270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BoSo collected-policy analysis output v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "candidate_id",
+    "normalization_version",
+    "input_hashes",
+    "status",
+    "model",
+    "prompt_version",
+    "needs_review",
+    "summary",
+    "extraction",
+    "error"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 1
+    },
+    "candidate_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalization_version": {
+      "anyOf": [
+        {
+          "const": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "before_hash",
+        "after_hash",
+        "before_raw_hash",
+        "after_raw_hash"
+      ],
+      "properties": {
+        "before_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before_raw_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after_raw_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "needs_review": {
+      "const": true
+    },
+    "summary": {
+      "$ref": "#/$defs/summary_task"
+    },
+    "extraction": {
+      "$ref": "#/$defs/extraction_task"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "AI_INVALID_INPUT",
+            "AI_INPUT_TOO_LARGE",
+            "AI_NOT_CONFIGURED",
+            "AI_PROVIDER_AUTH_ERROR",
+            "AI_PROVIDER_REQUEST_REJECTED",
+            "AI_PROVIDER_RATE_LIMITED",
+            "AI_PROVIDER_TIMEOUT",
+            "AI_PROVIDER_UNAVAILABLE",
+            "AI_PROVIDER_BLOCKED",
+            "AI_RESPONSE_INVALID",
+            "AI_EVIDENCE_INVALID",
+            "AI_INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "AI_PROVIDER_RATE_LIMITED",
+                  "AI_PROVIDER_TIMEOUT",
+                  "AI_PROVIDER_UNAVAILABLE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retryable": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "retryable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_key",
+        "source_url",
+        "side",
+        "field_path",
+        "quote",
+        "targets"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "source_key": {
+          "const": "gov24"
+        },
+        "source_url": {
+          "const": "https://www.data.go.kr/data/15113968/openapi.do"
+        },
+        "side": {
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^/(listing|detail|support_conditions)(/.*)?$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^/(?:[^~]|~[01])*$"
+          },
+          "minItems": 1,
+          "maxItems": 30,
+          "uniqueItems": true
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_date",
+        "end_date",
+        "text"
+      ],
+      "properties": {
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_min",
+        "age_max",
+        "region_codes",
+        "transport_cards",
+        "transport_modes",
+        "additional_requirements",
+        "requires_confirmation"
+      ],
+      "properties": {
+        "age_min": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region_codes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "seoul",
+              "busan",
+              "daegu",
+              "incheon",
+              "gwangju",
+              "daejeon",
+              "ulsan",
+              "sejong",
+              "gyeonggi",
+              "gangwon",
+              "chungbuk",
+              "chungnam",
+              "jeonbuk",
+              "jeonnam",
+              "gyeongbuk",
+              "gyeongnam",
+              "jeju"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "transport_cards": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "k_pass",
+              "climate_card"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "transport_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "bus",
+              "subway"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "additional_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "requires_confirmation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "action_key",
+        "title",
+        "description",
+        "due_date",
+        "url",
+        "evidence_ids",
+        "needs_review",
+        "review_reasons"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "application",
+            "confirmation"
+          ]
+        },
+        "action_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "pattern": "\\S"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^https://[^\\s?#]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "needs_review": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "needs_review": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review_reasons": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "review_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "change_type",
+        "before",
+        "after",
+        "description"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "target_description",
+            "eligibility",
+            "benefits",
+            "effective_period",
+            "application_period",
+            "application_method",
+            "actions",
+            "other"
+          ]
+        },
+        "change_type": {
+          "enum": [
+            "added",
+            "modified",
+            "removed"
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "change_type": {
+                "const": "added"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "type": "null"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "change_type": {
+                "const": "removed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "pattern": "\\S"
+              },
+              "after": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "change_type": {
+                "const": "modified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "before": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "pattern": "\\S"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "summary_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "change_summary",
+        "additional_checks"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "change_summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "additional_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      }
+    },
+    "extraction_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_description",
+        "eligibility",
+        "benefits",
+        "effective_period",
+        "application_period",
+        "application_method",
+        "changes",
+        "actions",
+        "additional_checks"
+      ],
+      "properties": {
+        "target_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligibility": {
+          "$ref": "#/$defs/eligibility"
+        },
+        "benefits": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_period": {
+          "$ref": "#/$defs/period"
+        },
+        "application_period": {
+          "$ref": "#/$defs/period"
+        },
+        "application_method": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "additional_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      }
+    },
+    "summary_task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "data",
+        "evidence",
+        "error"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "not_run"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary_data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "success"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/summary_data"
+              },
+              "error": {
+                "type": "null"
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "evidence": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/error"
+                  },
+                  {
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "AI_PROVIDER_AUTH_ERROR",
+                          "AI_PROVIDER_REQUEST_REJECTED",
+                          "AI_PROVIDER_RATE_LIMITED",
+                          "AI_PROVIDER_TIMEOUT",
+                          "AI_PROVIDER_UNAVAILABLE",
+                          "AI_PROVIDER_BLOCKED",
+                          "AI_RESPONSE_INVALID",
+                          "AI_EVIDENCE_INVALID",
+                          "AI_INTERNAL_ERROR"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "extraction_task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "data",
+        "evidence",
+        "error"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "not_run"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/extraction_data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0,
+          "maxItems": 90
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "success"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/extraction_data"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "evidence": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/error"
+                  },
+                  {
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "AI_PROVIDER_AUTH_ERROR",
+                          "AI_PROVIDER_REQUEST_REJECTED",
+                          "AI_PROVIDER_RATE_LIMITED",
+                          "AI_PROVIDER_TIMEOUT",
+                          "AI_PROVIDER_UNAVAILABLE",
+                          "AI_PROVIDER_BLOCKED",
+                          "AI_RESPONSE_INVALID",
+                          "AI_EVIDENCE_INVALID",
+                          "AI_INTERNAL_ERROR"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "success"
+        },
+        "error": {
+          "type": "null"
+        },
+        "summary": {
+          "properties": {
+            "status": {
+              "const": "success"
+            }
+          }
+        },
+        "extraction": {
+          "properties": {
+            "status": {
+              "const": "success"
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "partial"
+        },
+        "error": {
+          "type": "null"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "summary": {
+              "properties": {
+                "status": {
+                  "const": "success"
+                }
+              }
+            },
+            "extraction": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "summary": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            },
+            "extraction": {
+              "properties": {
+                "status": {
+                  "const": "success"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "failed"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "error": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/error"
+                },
+                {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "AI_INVALID_INPUT",
+                        "AI_INPUT_TOO_LARGE",
+                        "AI_NOT_CONFIGURED",
+                        "AI_INTERNAL_ERROR"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "summary": {
+              "properties": {
+                "status": {
+                  "const": "not_run"
+                }
+              }
+            },
+            "extraction": {
+              "properties": {
+                "status": {
+                  "const": "not_run"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "error": {
+              "type": "null"
+            },
+            "summary": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            },
+            "extraction": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "AI_INVALID_INPUT"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "normalization_version": {
+            "const": 1
+          },
+          "input_hashes": {
+            "properties": {
+              "after_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "after_raw_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "prompt_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ]
+}

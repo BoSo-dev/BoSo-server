@@ -68,3 +68,7 @@ tests/                       # 공통·도메인·통합 검증
 - 공통 기반 변경은 `uv run python scripts/check.py`, DB 변경은 PostgreSQL·Alembic 검사까지 수행한다. 실제 외부 연결이 없는 검증은 대역임을 기록한다.
 
 라우터 조립 방식은 [FastAPI 공식 안내](https://fastapi.tiangolo.com/tutorial/bigger-applications/)를 참고했다. 도메인 목록·서비스 경계·파일 배치는 BoSo의 공통 개발 구조다.
+
+# 비공개 정책 분석·승인
+
+정책 모듈의 `analysis_service`는 고정 수집 후보를 외부 AI에 전달하고 DB 잠금 밖에서 분석한다. `analysis_validation`은 공유 Schema와 원본 근거를 독립 검증한다. `review_service`는 CLI의 검수 승인과 공개 정책 등록을 분리하며 기존 버전 import 서비스를 재사용한다. [구현·실행 범위](policy-review-publication.md)에 추가 두 비공개 테이블과 병합된 AI 패키지의 고정 SHA를 기록한다.
